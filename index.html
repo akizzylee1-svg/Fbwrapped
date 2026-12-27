@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Upload your Facebook data export and get a personalised Wrapped recap. Everything is processed locally in your browser — nothing is uploaded.">
+<meta name="theme-color" content="#060609">
+<meta property="og:title" content="Facebook Wrapped 2026">
+<meta property="og:description" content="Drop your Facebook export, get your year in posts, comments, reactions and messages. Processed locally — nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231877f2'/%3E%3Cpath fill='white' d='M16.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H11.5v3H14v7h2.5z'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Facebook Wrapped 2026</title>
+<style>
+:root{
+  --bg:#060609;--card:#121216;--card2:#1a1a21;--border:#27272f;--text:#f4f4f6;--muted:#a7a7b3;
+  --blue:#1877f2;--blue-l:#4599ff;--green:#1ed760;--pink:#ff007a;--purple:#9d4edd;--yellow:#facc15;--cyan:#00f0ff;--orange:#ff5e1a;
+  --radius:22px;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  font-family:var(--font);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 0% 0%,rgba(24,119,242,.24),transparent 55%),
+    radial-gradient(900px 520px at 100% 0%,rgba(255,0,122,.16),transparent 55%),
+    radial-gradient(1000px 620px at 50% 110%,rgba(30,215,96,.16),transparent 55%),
+    var(--bg);
+}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px}
+a{color:var(--blue-l)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(6,6,9,.82);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:1060px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(24,119,242,.45);flex:none}
+.logo svg{width:26px;height:26px;fill:#fff}
+.top h1{font-family:var(--display);font-size:21px;margin:0;letter-spacing:-.02em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(30,215,96,.16);color:var(--green);border:1px solid rgba(30,215,96,.4)}
+.top p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--text);border-radius:14px;padding:10px 16px;font-weight:700;font-size:14px;transition:.15s;min-height:44px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:hover{background:rgba(255,255,255,.13)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--green);color:#04150a;border-color:transparent;font-weight:900;box-shadow:0 10px 30px rgba(30,215,96,.35)}
+.btn.primary:hover{background:#3bf07e}
+.btn.blue{background:var(--blue);color:#fff;border-color:transparent;font-weight:900}
+.btn.danger{background:rgba(244,63,94,.12);color:#fda4af;border-color:rgba(244,63,94,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:12px}
+.hero{text-align:center;padding:44px 8px 10px}
+.hero .kicker{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--green)}
+.hero h2{font-family:var(--display);font-size:clamp(38px,8vw,72px);line-height:.98;margin:12px 0 10px;letter-spacing:-.03em}
+.hero h2 .grad{background:linear-gradient(92deg,var(--blue-l),var(--green) 45%,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:16px;line-height:1.55}
+.drop{
+  margin:28px auto 0;max-width:760px;border:2px dashed rgba(69,153,255,.55);border-radius:28px;
+  background:linear-gradient(180deg,rgba(24,119,242,.10),rgba(18,18,22,.92));padding:34px 22px;text-align:center;transition:.15s;
+}
+.drop.drag{border-color:var(--green);background:linear-gradient(180deg,rgba(30,215,96,.14),rgba(18,18,22,.95));transform:scale(1.01)}
+.drop .big-ico{font-size:44px;line-height:1}
+.drop h3{font-family:var(--display);font-size:24px;margin:12px 0 6px}
+.drop p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 auto 18px;max-width:560px}
+.drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.privacy{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+.privacy span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:6px 11px;border-radius:999px}
+.card{background:rgba(18,18,22,.92);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.card h3{font-family:var(--display);margin:0 0 6px;font-size:19px}
+.card .sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
+details.card summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:17px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"＋";float:right;color:var(--green);font-weight:900}
+details.card[open] summary::after{content:"－"}
+.steps{color:var(--muted);font-size:14px;line-height:1.7;padding-left:20px;margin:12px 0 4px}
+.steps b{color:var(--text)}
+.hidden{display:none!important}
+.progress-track{height:10px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:14px 0 8px}
+.progress-bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow));transition:width .25s}
+.mono{font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--muted)}
+.chip.ok{color:#04150a;background:var(--green);border-color:transparent}
+.chip.miss{color:#fda4af;border-color:rgba(244,63,94,.4)}
+.notice{border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:14px}
+.notice.warn{background:rgba(250,204,21,.10);border:1px solid rgba(250,204,21,.4);color:#fde68a}
+.notice.err{background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.45);color:#fecdd3}
+.notice.ok{background:rgba(30,215,96,.10);border:1px solid rgba(30,215,96,.4);color:#bbf7d0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.controls label{font-size:13px;color:var(--muted);display:inline-flex;gap:7px;align-items:center;cursor:pointer;min-height:44px}
+.controls input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}
+select{background:#0b0b10;color:var(--text);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-weight:700;min-height:44px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}
+.stat .n{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.stat .l{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:7px}
+.stat .d{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:18px}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bars .bar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--green),var(--blue));min-height:3px}
+.bars .lab{font-size:10px;color:var(--muted);font-weight:700}
+.bars .val{font-size:10px;color:var(--text);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.rank{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;font-size:14px}
+.rank .pos{width:26px;height:26px;border-radius:9px;background:var(--green);color:#04150a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.rank .who{font-weight:700;overflow-wrap:anywhere}
+.rank .cnt{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:720px){.field-grid{grid-template-columns:1fr}}
+.field-grid label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.text-in{width:100%;background:#0b0b10;border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:11px 13px;color:var(--text);outline:none}
+.text-in:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(30,215,96,.2)}
+.manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:820px){.manual-grid{grid-template-columns:1fr}}
+.manual-item{background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:15px}
+.manual-item h4{margin:0 0 10px;font-size:14px}
+.manual-item .text-in{margin-top:7px;padding:9px 11px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tab{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;min-height:40px}
+.tab.active{background:var(--green);color:#04150a;border-color:transparent}
+textarea.text-in{resize:vertical;min-height:110px;line-height:1.5}
+.small-note{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:12px}
+footer.foot{color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7;padding:34px 10px 0}
+/* Toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:200;background:#17171e;border:1px solid rgba(255,255,255,.18);color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 18px 44px rgba(0,0,0,.5);max-width:min(92vw,520px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* Story viewer */
+#story{position:fixed;inset:0;z-index:120;background:#000;display:none;align-items:center;justify-content:center}
+#story.open{display:flex}
+#story-frame{position:relative;width:100%;height:100dvh;overflow:hidden;background:#0a0a0f}
+@media(min-width:640px){#story-frame{width:min(430px,94vw);height:min(92dvh,860px);border-radius:30px;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 90px rgba(0,0,0,.7)}}
+#progress{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;gap:4px;padding:12px 12px 0}
+#progress .seg{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+#progress .seg i{display:block;height:100%;width:0;background:#fff;border-radius:999px}
+.story-top{position:absolute;top:26px;left:12px;right:12px;z-index:30;display:flex;align-items:center;gap:8px}
+.story-brand{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:5px 11px 5px 6px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.story-brand .dot{width:20px;height:20px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.story-brand svg{width:13px;height:13px;fill:#fff}
+.story-btns{margin-left:auto;display:flex;gap:7px}
+.icon-btn{height:38px;min-width:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.icon-btn.save{background:linear-gradient(90deg,var(--green),#34d399);color:#04150a;border-color:transparent;text-transform:uppercase;letter-spacing:.06em}
+#slide-stage{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:86px 30px 64px;overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.18) 42%,rgba(0,0,0,.62));pointer-events:none}
+.slide>*{position:relative;z-index:1}
+.slide .emoji{font-size:58px;line-height:1;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45));animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.slide .kicker{margin-top:20px;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;animation:rise .55s .06s both}
+.slide h2{font-family:var(--display);font-size:clamp(27px,7.4vw,38px);line-height:1.08;margin:16px 0 0;letter-spacing:-.02em;overflow-wrap:anywhere;animation:rise .55s .12s both;text-shadow:0 4px 26px rgba(0,0,0,.5)}
+.slide .big{font-family:var(--display);font-weight:700;font-size:clamp(56px,17vw,92px);line-height:1;letter-spacing:-.04em;margin-top:14px;animation:zoom .6s .16s both;text-shadow:0 8px 34px rgba(0,0,0,.55);overflow-wrap:anywhere;max-width:100%}
+.slide .sub{margin-top:16px;color:rgba(255,255,255,.92);font-size:15.5px;line-height:1.55;max-width:330px;animation:rise .55s .22s both;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.slide .rows{width:100%;max-width:340px;display:grid;gap:9px;margin-top:22px}
+.slide .row{display:flex;align-items:center;gap:11px;text-align:left;background:rgba(0,0,0,.52);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px;animation:rise .5s both}
+.slide .row .pos{width:28px;height:28px;border-radius:10px;background:var(--green);color:#04150a;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.slide .row .who{font-weight:800;font-size:15px;overflow-wrap:anywhere;line-height:1.3}
+.slide .row .cnt{margin-left:auto;color:rgba(255,255,255,.78);font-size:12px;font-weight:800;white-space:nowrap;text-align:right}
+.slide .chart{display:flex;align-items:flex-end;gap:4px;height:170px;width:100%;max-width:340px;margin-top:26px;animation:rise .55s .18s both}
+.slide .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.slide .chart .bar{width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.45));min-height:4px}
+.slide .chart .lab{font-size:9px;font-weight:800;color:rgba(255,255,255,.85)}
+.slide .foot-note{position:absolute;bottom:40px;left:24px;right:24px;font-size:11px;color:rgba(255,255,255,.72);line-height:1.5;z-index:1}
+.story-bottom{position:absolute;bottom:12px;left:16px;right:16px;z-index:30;display:flex;justify-content:space-between;color:rgba(255,255,255,.75);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.tap-zone{position:absolute;top:76px;bottom:52px;z-index:20;background:transparent;border:0;padding:0}
+#tap-prev{left:0;width:32%}#tap-next{right:0;width:68%}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(1.16);filter:blur(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slide *{animation:none!important}}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:22px;max-width:420px;width:100%;max-height:92dvh;overflow:auto;text-align:center}
+.modal-box h3{font-family:var(--display);margin:0 0 8px;font-size:20px}
+.modal-box p{color:var(--muted);font-size:14px;line-height:1.6}
+.modal-box img{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.14);margin:12px 0}
+.modal .row{display:flex;gap:10px;margin-top:16px}
+.modal .row .btn{flex:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></div>
+    <div>
+      <h1>Facebook Wrapped <span class="pill">2026</span></h1>
+      <p>Upload your export. Get your year. Nothing leaves your device.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn small" id="btn-demo-top" type="button">▶ Demo</button>
+      <button class="btn small danger" id="btn-delete-top" type="button">Delete my data</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Your year on Facebook, wrapped</div>
+    <h2>Drop your export.<br><span class="grad">We’ll do the maths.</span></h2>
+    <p>No forms, no Facebook login, no uploads to a server. Your posts, comments, reactions and messages are analysed right here in your browser, and every stat on your slides comes from your actual data.</p>
+  </section>
+
+  <section class="drop" id="dropzone" aria-label="Upload your Facebook data export">
+    <div class="big-ico" aria-hidden="true">📦</div>
+    <h3>Upload your Facebook information</h3>
+    <p>Drag &amp; drop your Facebook download here — the <b>.zip</b> file(s) exactly as Facebook gave them to you, an unzipped folder, or individual JSON files. Large exports are fine: photos and videos inside the zip are skipped, only the small data files are read.</p>
+    <div class="row">
+      <button class="btn blue" id="btn-pick-files" type="button">📂 Choose ZIP / files</button>
+      <button class="btn" id="btn-pick-folder" type="button">🗂️ Choose folder</button>
+      <button class="btn" id="btn-demo" type="button">⚡ Try the demo</button>
+    </div>
+    <input type="file" id="file-input" class="hidden" multiple accept=".zip,.json,application/zip,application/json">
+    <input type="file" id="folder-input" class="hidden" webkitdirectory directory multiple>
+    <div class="privacy">
+      <span>🔒 Processed locally in your browser</span>
+      <span>🚫 No login, no password</span>
+      <span>🗑️ One-tap delete, anytime</span>
+    </div>
+  </section>
+
+  <details class="card" id="howto">
+    <summary>How do I get my Facebook export?</summary>
+    <ol class="steps">
+      <li>On Facebook, go to <b>Settings &amp; privacy → Settings → Accounts Centre → Your information and permissions → Download your information</b>.</li>
+      <li>Choose <b>Download or transfer information</b>, pick your Facebook profile, then <b>Some of your information</b>.</li>
+      <li>Tick at least: <b>Posts</b>, <b>Comments and reactions</b>, <b>Messages</b>, <b>Friends and followers</b> and <b>Profile information</b>. The more you include, the richer your Wrapped.</li>
+      <li>Set <b>Date range</b> to the year you want (or “All time”), <b>Format: JSON</b> — this part matters, HTML exports can’t be analysed — and media quality <b>Low</b> to keep the download small.</li>
+      <li>Facebook will notify you when it’s ready (minutes to a few hours). Download the zip file(s) and drop them above. If Facebook splits it into several zips, select them all together.</li>
+    </ol>
+    <p class="small-note">Already have an older export? That works too — this tool understands both the old folder layout (<span class="mono">posts/</span>, <span class="mono">messages/inbox/</span>…) and the newer one (<span class="mono">your_facebook_activity/</span>…), and it repairs the scrambled accented characters Facebook sometimes puts in names.</p>
+  </details>
+
+  <section class="card hidden" id="progress-card" aria-live="polite">
+    <h3 id="progress-title">Reading your export…</h3>
+    <p class="sub" id="progress-detail">Starting…</p>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="controls">
+      <span class="sub mono" id="progress-counts"></span>
+      <span style="flex:1"></span>
+      <button class="btn small danger" id="btn-cancel" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="results-card">
+    <h3 id="results-title">Your Wrapped is ready 🎉</h3>
+    <p class="sub" id="results-sub"></p>
+    <div class="chips" id="coverage-chips"></div>
+    <div id="report-box"></div>
+
+    <div class="controls">
+      <label for="year-select" style="font-weight:800;color:var(--text)">Year</label>
+      <select id="year-select" aria-label="Choose year"></select>
+      <label><input type="checkbox" id="opt-manual" checked> Include my bonus picks</label>
+      <label><input type="checkbox" id="opt-excerpts"> Show post excerpts on slides</label>
+    </div>
+
+    <div class="stat-grid" id="stat-grid"></div>
+    <div id="month-chart-wrap">
+      <h3 style="margin-top:24px">Activity by month</h3>
+      <p class="sub">Posts + comments + reactions + messages you sent.</p>
+      <div class="bars" id="month-bars"></div>
+    </div>
+    <div class="two">
+      <div><h3 style="margin-top:24px">Most interacted with</h3><ol class="rank" id="rank-people"></ol></div>
+      <div><h3 style="margin-top:24px">Your most-used words</h3><ol class="rank" id="rank-words"></ol></div>
+    </div>
+
+    <div class="controls" style="margin-top:26px">
+      <button class="btn primary" id="btn-launch" type="button" style="flex:1;min-width:200px">✨ Launch my Wrapped</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-dl-all" type="button">⬇️ All slides (ZIP of PNGs)</button>
+      <button class="btn" id="btn-dl-pdf" type="button">⬇️ PDF</button>
+      <button class="btn" id="btn-dl-summary" type="button">⬇️ Summary card</button>
+      <button class="btn" id="btn-share" type="button">📤 Share summary</button>
+      <button class="btn" id="btn-caption" type="button">📋 Copy caption</button>
+    </div>
+    <p class="small-note" id="method-note"></p>
+  </section>
+
+  <details class="card" id="manual-card">
+    <summary>Bonus picks (optional) — your #1s &amp; Top 5s</summary>
+    <p class="sub" style="margin-top:10px">The automatic Wrapped needs none of this. But the original Facebook Wrapped was built on these picks, so they’re still here: fill in any you like and they’ll be added as extra slides. They’re saved only in this browser. Or paste a list and let the parser sort it out.</p>
+    <div class="field-grid">
+      <div><label for="manual-name">Your name (cover slide)</label><input class="text-in" id="manual-name" type="text" placeholder="e.g. Adafa" autocomplete="off"></div>
+      <div><label for="manual-handle">Facebook handle</label><input class="text-in" id="manual-handle" type="text" placeholder="e.g. @adafa" autocomplete="off"></div>
+    </div>
+    <div class="controls">
+      <button class="btn small" id="btn-sample-manual" type="button">⚡ Load sample picks</button>
+      <button class="btn small" id="btn-clear-manual" type="button">↺ Clear picks</button>
+      <span class="sub" id="manual-completion"></span>
+    </div>
+    <div style="margin-top:16px">
+      <label for="paste-input" style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">Paste your picks (one per line, “Label: value”)</label>
+      <textarea class="text-in" id="paste-input" placeholder="Favorite account: @AmakaCreates&#10;Most used word: Steeze&#10;Top 5 words: Steeze, Composure, No gree, We move, It is what it is"></textarea>
+      <div class="controls"><button class="btn small blue" id="btn-paste-apply" type="button">📤 Fill from paste</button><span class="sub" id="paste-result"></span></div>
+    </div>
+    <div class="tabs" id="manual-tabs" role="tablist"></div>
+    <div class="manual-grid" id="manual-grid"></div>
+    <div class="controls" style="margin-top:18px">
+      <label class="btn small" for="audio-input" style="cursor:pointer">🎵 Background song (optional)</label>
+      <input type="file" id="audio-input" class="hidden" accept="audio/*">
+      <span class="sub" id="audio-status">No song chosen — slides play silently. Your song stays on this device.</span>
+      <button class="btn small hidden" id="btn-audio-clear" type="button">Remove song</button>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="btn-launch-manual" type="button">▶ Launch Wrapped with my picks</button>
+    </div>
+  </details>
+
+  <section class="card">
+    <h3>Privacy, plainly</h3>
+    <p class="sub">Your export is read with your browser’s own file tools and analysed in memory on this device. This page makes <b>no network requests at all</b> — no analytics, no fonts, no CDNs — and its security policy forbids connections, so your data physically cannot be sent anywhere. Private message <i>contents</i> are never shown on slides or downloads; only counts, dates and names you choose to share. Automatic stats are kept in memory only and vanish on reload. Bonus picks and an optional background song are stored in this browser until you delete them.</p>
+    <div class="controls">
+      <button class="btn danger" id="btn-delete" type="button">🗑️ Delete everything from this browser</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Facebook Wrapped 2026 — an independent fan project, not affiliated with Meta or Facebook.<br>
+    Stats are computed only from the export you provide. If Facebook didn’t include something in your download, we say so instead of making it up.
+  </footer>
+</main>
+
+<!-- Story viewer -->
+<div id="story" role="dialog" aria-label="Your Facebook Wrapped story">
+  <div id="story-frame">
+    <div id="progress"></div>
+    <div class="story-top">
+      <div class="story-brand"><span class="dot"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></span><span id="story-brand-text">WRAPPED 2026</span></div>
+      <div class="story-btns">
+        <button class="icon-btn save" id="btn-slide-save" type="button">⬇ Save</button>
+        <button class="icon-btn" id="btn-slide-share" type="button" aria-label="Share this slide">📤</button>
+        <button class="icon-btn" id="btn-audio" type="button" aria-label="Toggle music">🔇</button>
+        <button class="icon-btn" id="btn-autoplay" type="button" aria-label="Toggle autoplay">⏸</button>
+        <button class="icon-btn" id="btn-exit" type="button" aria-label="Close story">✕</button>
+      </div>
+    </div>
+    <div id="slide-stage"></div>
+    <button class="tap-zone" id="tap-prev" type="button" aria-label="Previous slide"></button>
+    <button class="tap-zone" id="tap-next" type="button" aria-label="Next slide"></button>
+    <div class="story-bottom"><span id="slide-counter">1 / 1</span><span>Tap or swipe · ← → keys</span></div>
+  </div>
+</div>
+
+<!-- Save-image fallback modal (iOS / in-app browsers) -->
+<div class="modal" id="save-modal" role="dialog" aria-label="Save image">
+  <div class="modal-box">
+    <h3>Save to your phone</h3>
+    <p>Press &amp; hold the image, then tap <b>Save to Photos / Download</b>. Or use the button below.</p>
+    <img id="save-modal-img" alt="Your Wrapped slide">
+    <div class="row">
+      <button class="btn" id="btn-save-close" type="button">Close</button>
+      <a class="btn primary" id="save-modal-link" href="#" download="facebook-wrapped-2026.png">⬇️ Download PNG</a>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal" id="confirm-modal" role="dialog" aria-label="Confirm">
+  <div class="modal-box">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-text"></p>
+    <div class="row">
+      <button class="btn" id="btn-confirm-no" type="button">Cancel</button>
+      <button class="btn danger" id="btn-confirm-yes" type="button">Yes, delete</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bg-audio" loop preload="none"></audio>
+<div id="toast" role="status"></div>
+<noscript><p style="text-align:center;padding:20px">Facebook Wrapped needs JavaScript — all processing happens locally in your browser.</p></noscript>
+
+<script id="app">
+'use strict';
+/* =====================================================================
+   Facebook Wrapped 2026
+   Single-file app. No network requests. All analysis is local.
+   Core parsing/aggregation is kept DOM-free so it can be unit-tested.
+   ===================================================================== */
+
+/* ---------------- Core utilities ---------------- */
+const FBW = {};
+function fixMojibake(s){
+  if(typeof s!=='string') return s;
+  // Facebook JSON exports often encode UTF-8 bytes as Latin-1 code points
+  // (e.g. "cafÃ©" instead of "café"). Repair only when it looks like that.
+  if(!/[Ãâð]/.test(s)) return s;
+  try{
+    const bytes=new Uint8Array(s.length);
+    for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); if(c>255) return s; bytes[i]=c;}
+    const decoded=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    return decoded;
+  }catch(e){return s;}
+}
+function cleanName(s){return fixMojibake(String(s==null?'':s)).trim().replace(/\s+/g,' ');}
+function normKey(s){return cleanName(s).toLocaleLowerCase();}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmt(n){return (Number(n)||0).toLocaleString('en-US');}
+function hashStr(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(36)+(h1>>>0).toString(36);}
+function toTs(v){
+  if(v==null) return 0;
+  if(typeof v==='number'){ if(!isFinite(v)||v<=0) return 0; return v>1e11?Math.floor(v/1000):Math.floor(v); }
+  if(typeof v==='string'){ const n=Number(v); if(isFinite(n)&&n>0) return toTs(n); const d=Date.parse(v); return isNaN(d)?0:Math.floor(d/1000); }
+  return 0;
+}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function dateLabel(ts){const d=new Date(ts*1000);return d.getDate()+' '+MONTHS_S[d.getMonth()]+' '+d.getFullYear();}
+function hourLabel(h){const ap=h<12?'am':'pm';const hh=h%12===0?12:h%12;return hh+ap;}
+
+const STOPWORDS=new Set(('the and for you that this with have from your just like what when they will about there their been were would could should into more some very also than then only over such http https www com are was but not all can had her his one our out day get has him how man new now old see two way who did its let put say she too use dad mom lol omg gonna wanna gotta yeah yes nope okay really much many thing things stuff going come came know think look want need make take good great well back even still also because through where which while being before after between under again further once here there when where why how any both each few most other some such nor own same don should now im ive id ill youre youve youll hes shes its were theyre cant wont dont didnt doesnt isnt arent wasnt werent havent hasnt hadnt wouldnt couldnt shouldnt lets thats whats heres theres').split(' '));
+function tokenize(text){
+  const t=fixMojibake(String(text||'')).toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/@[\p{L}\p{N}_]+/gu,' ');
+  return t.match(/[\p{L}][\p{L}\p{M}'’-]*/gu)||[];
+}
+FBW.fixMojibake=fixMojibake; FBW.tokenize=tokenize; FBW.toTs=toTs; FBW.hashStr=hashStr;
+
+/* ---------------- Aggregation ---------------- */
+function newYear(year){
+  return {year,posts:0,comments:0,commentsReceived:0,reactionsGiven:0,reactionsReceived:0,
+    messagesSent:0,messagesReceived:0,messagesTotal:0,calls:0,friendsAdded:0,searches:0,
+    photos:0,videos:0,linksShared:0,groupJoins:0,eventResponses:0,
+    months:new Array(12).fill(0),hours:new Array(24).fill(0),weekdays:new Array(7).fill(0),
+    days:new Map(),people:new Map(),words:new Map(),phrases:new Map(),reactionTypes:new Map(),
+    emojis:new Map(),senderCounts:new Map(),wordsBySender:new Map(),threads:new Map(),
+    ownWords:0,postWords:0,questions:0,exclamations:0,capsWords:0,emojiTotal:0,
+    longestPost:null,mostReactedPost:null,mostReactedMessage:null,firstTs:Infinity,lastTs:0,activity:0};
+}
+function createAggregator(){
+  return {years:new Map(),coverage:{},selfName:'',handle:'',seen:new Set(),wordsTruncated:false,
+    year(y){let s=this.years.get(y);if(!s){s=newYear(y);this.years.set(y,s);}return s;},
+    dedupe(key){if(this.seen.has(key))return true;this.seen.add(key);return false;}};
+}
+function bump(map,key,by){map.set(key,(map.get(key)||0)+(by==null?1:by));}
+function personEntry(ys,name){
+  const k=normKey(name);let p=ys.people.get(k);
+  if(!p){p={name:cleanName(name),messagesFrom:0,exchange:0,reactionsFrom:0,commentsFrom:0,threads:new Set()};ys.people.set(k,p);}
+  return p;
+}
+function recordActivity(ys,ts){
+  if(!ts)return;const d=new Date(ts*1000);
+  ys.months[d.getMonth()]++;ys.hours[d.getHours()]++;ys.weekdays[d.getDay()]++;
+  const dayKey=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  bump(ys.days,dayKey);ys.activity++;
+  if(ts<ys.firstTs)ys.firstTs=ts;if(ts>ys.lastTs)ys.lastTs=ts;
+}
+function analyzeOwnText(agg,ys,text,source){
+  const raw=fixMojibake(String(text||''));
+  if(!raw)return;
+  const toks=tokenize(raw);
+  ys.ownWords+=toks.length;
+  if(source==='post')ys.postWords+=toks.length;
+  ys.questions+=(raw.match(/\?/g)||[]).length;
+  ys.exclamations+=(raw.match(/!/g)||[]).length;
+  const caps=raw.match(/\b[A-Z]{3,}\b/g); if(caps)ys.capsWords+=caps.length;
+  const emojis=raw.match(/\p{Extended_Pictographic}/gu);
+  if(emojis){ys.emojiTotal+=emojis.length;for(const e of emojis)bump(ys.emojis,e);}
+  const clean=toks.map(w=>w.replace(/^['’-]+|['’-]+$/g,'')).filter(w=>w.length>=3&&!STOPWORDS.has(w)&&!/^\d+$/.test(w));
+  for(const w of clean){
+    if(ys.words.size>250000&&!ys.words.has(w)){agg.wordsTruncated=true;continue;}
+    bump(ys.words,w);
+  }
+  // Phrases keep short words ("no gree", "we move") but skip pure filler pairs.
+  const phraseToks=toks.map(w=>w.replace(/^['’-]+|['’-]+$/g,'')).filter(w=>w.length>=2&&!/^\d+$/.test(w));
+  for(let i=0;i+1<phraseToks.length;i++){
+    if(STOPWORDS.has(phraseToks[i])&&STOPWORDS.has(phraseToks[i+1]))continue;
+    const p=phraseToks[i]+' '+phraseToks[i+1];
+    if(ys.phrases.size>250000&&!ys.phrases.has(p)){agg.wordsTruncated=true;continue;}
+    bump(ys.phrases,p);
+  }
+}
+function analyzeSenderText(agg,ys,sender,text){
+  // Used only when the account owner's name is not yet known (no profile file):
+  // keep word counts per sender so the owner's can be selected at finalize time.
+  const key=normKey(sender);let m=ys.wordsBySender.get(key);
+  if(!m){if(ys.wordsBySender.size>5000)return;m=new Map();ys.wordsBySender.set(key,m);}
+  for(const w of tokenize(text)){
+    const c=w.replace(/^['’-]+|['’-]+$/g,'');
+    if(c.length>=3&&!STOPWORDS.has(c)){if(m.size>60000&&!m.has(c))continue;bump(m,c);}
+  }
+}
+FBW.createAggregator=createAggregator;
+
+/* ---------------- Facebook export parsing ----------------
+   Supports old layout (posts/, comments_and_reactions/, messages/inbox/…)
+   and new layout (your_facebook_activity/…), plus structure-based
+   detection so renamed/loose JSON files still work. */
+function classifyPath(path){
+  const p=String(path||'').toLowerCase().replace(/\\/g,'/');
+  const base=p.split('/').pop()||'';
+  if(!base.endsWith('.json'))return /\.(html?|xhtml)$/.test(base)?'html':'other';
+  if(/profile_information|profile_info|personal_information/.test(p))return 'profile';
+  if(/\/messages\//.test(p)||/^message_\d+\.json$/.test(base)||/inbox|archived_threads|filtered_threads|e2ee/.test(p))return 'messages';
+  if(/comments_and_reactions|comments|reactions|likes_and_reactions/.test(p)){
+    if(/reaction|like/.test(base))return 'reactions';
+    if(/comment/.test(base))return 'comments';
+    return 'comments_reactions';
+  }
+  if(/\/posts\/|your_posts|posts_and_comments|timeline|check_ins|status_updates/.test(p))return 'posts';
+  if(/friends_and_followers|\/friends\/|friends\.json|followers|following/.test(p))return 'friends';
+  if(/search_history|your_searches|searches/.test(p))return 'search';
+  if(/groups/.test(p))return 'groups';
+  if(/events/.test(p))return 'events';
+  return 'json';
+}
+function detectKind(data,pathKind){
+  if(data&&typeof data==='object'&&!Array.isArray(data)){
+    if(data.profile_v2||data.profile_information)return 'profile';
+    if(Array.isArray(data.messages)&&data.participants)return 'messages';
+    if(Array.isArray(data.comments_v2)||Array.isArray(data.comments))return 'comments';
+    if(Array.isArray(data.reactions_v2)||Array.isArray(data.reactions))return 'reactions';
+    if(Array.isArray(data.friends_v2)||Array.isArray(data.friends))return 'friends';
+    if(Array.isArray(data.searches_v2))return 'search';
+  }
+  if(Array.isArray(data)&&data.length&&data[0]&&typeof data[0]==='object'){
+    const first=data[0];
+    if(Array.isArray(first.data)&&first.data.some(d=>d&&(typeof d.post==='string'||d.update_timestamp)))return 'posts';
+    if(first.timestamp&&(first.title||first.attachments))return 'posts';
+  }
+  return pathKind;
+}
+function parseProfile(agg,data){
+  const prof=(data&&(data.profile_v2||data.profile||data.profile_information))||data||{};
+  const name=cleanName((prof.name&&prof.name.full_name)||prof.full_name||(data&&data.name&&data.name.full_name)||'');
+  const username=cleanName(prof.username||(data&&data.username)||'').replace(/^@/,'');
+  if(name&&!agg.selfName)agg.selfName=name;
+  if(username&&!agg.handle)agg.handle='@'+username;
+  agg.coverage.profile=true;
+  return !!(name||username);
+}
+function postReactionCount(item){
+  let best=0;
+  const scan=(o,depth)=>{
+    if(!o||typeof o!=='object'||depth>3)return;
+    for(const k of Object.keys(o)){
+      const v=o[k];
+      if(/reaction|like/i.test(k)&&typeof v==='number')best=Math.max(best,v);
+      else if(Array.isArray(v)&&/reaction|like/i.test(k))best=Math.max(best,v.length);
+      else if(v&&typeof v==='object')scan(v,depth+1);
+    }
+  };
+  scan(item,0);return best;
+}
+function parsePosts(agg,data){
+  const items=Array.isArray(data)?data:(data.posts||data.your_posts||[]);
+  if(!Array.isArray(items))return 0;
+  agg.coverage.posts=true;let n=0;
+  for(const item of items){
+    if(!item||typeof item!=='object')continue;
+    const ts=toTs(item.timestamp||item.creation_timestamp||item.created_timestamp);
+    let text='';
+    if(Array.isArray(item.data))for(const d of item.data){if(d&&typeof d.post==='string')text+= (text?'\n':'')+d.post;}
+    if(!text&&typeof item.post==='string')text=item.post;
+    text=fixMojibake(text);
+    if(agg.dedupe('post|'+ts+'|'+hashStr(text+'|'+(item.title||''))))continue;
+    if(!ts)continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());
+    ys.posts++;n++;recordActivity(ys,ts);
+    let photos=0,videos=0,links=0;
+    const atts=Array.isArray(item.attachments)?item.attachments:[];
+    for(const a of atts){const ds=a&&Array.isArray(a.data)?a.data:[];
+      for(const d of ds){
+        if(d&&d.media){const uri=String(d.media.uri||'');if(/\.(mp4|mov|webm)$/i.test(uri))videos++;else photos++;}
+        if(d&&d.external_context)links++;
+      }}
+    ys.photos+=photos;ys.videos+=videos;ys.linksShared+=links;
+    if(text)analyzeOwnText(agg,ys,text,'post');
+    const wc=text?tokenize(text).length:0;
+    if(wc&&(!ys.longestPost||wc>ys.longestPost.words))
+      ys.longestPost={words:wc,ts,excerpt:text.slice(0,240),photos,videos};
+    const rc=postReactionCount(item);
+    if(rc>0&&(!ys.mostReactedPost||rc>ys.mostReactedPost.reactions))
+      ys.mostReactedPost={reactions:rc,ts,excerpt:text.slice(0,240)};
+  }
+  return n;
+}
+function parseComments(agg,data){
+  const items=(data&&(data.comments_v2||data.comments))||[];
+  if(!Array.isArray(items))return 0;
+  agg.coverage.comments=true;let n=0;
+  for(const item of items){
+    if(!item||typeof item!=='object')continue;
+    let c=null;
+    if(Array.isArray(item.data))for(const d of item.data){if(d&&d.comment){c=d.comment;break;}}
+    if(!c&&item.comment)c=item;
+    const ts=toTs((c&&c.timestamp)||item.timestamp);
+    const text=fixMojibake((c&&c.comment)||'');
+    const author=cleanName((c&&c.author)||'');
+    if(agg.dedupe('comment|'+ts+'|'+hashStr(author+'|'+text)))continue;
+    if(!ts)continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());n++;
+    const isSelf=!author||!agg.selfName||normKey(author)===normKey(agg.selfName);
+    if(isSelf){ys.comments++;recordActivity(ys,ts);if(text)analyzeOwnText(agg,ys,text,'comment');}
+    else{ys.commentsReceived++;personEntry(ys,author).commentsFrom++;}
+  }
+  return n;
+}
+function parseReactions(agg,data){
+  const items=(data&&(data.reactions_v2||data.reactions))||[];
+  if(!Array.isArray(items))return 0;
+  agg.coverage.reactions=true;let n=0;
+  for(const item of items){
+    if(!item||typeof item!=='object')continue;
+    let r=null;
+    if(Array.isArray(item.data))for(const d of item.data){if(d&&d.reaction){r=d.reaction;break;}}
+    const ts=toTs(item.timestamp||(r&&r.timestamp));
+    const type=String((r&&r.reaction)||'LIKE').toUpperCase();
+    const actor=cleanName((r&&r.actor)||'');
+    if(agg.dedupe('reaction|'+ts+'|'+hashStr(actor+'|'+type+'|'+(item.title||''))))continue;
+    if(!ts)continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());n++;
+    const isSelf=!actor||!agg.selfName||normKey(actor)===normKey(agg.selfName);
+    if(isSelf){ys.reactionsGiven++;recordActivity(ys,ts);bump(ys.reactionTypes,type);}
+    else{ys.reactionsReceived++;personEntry(ys,actor).reactionsFrom++;}
+  }
+  return n;
+}
+function parseFriends(agg,data){
+  const items=(data&&(data.friends_v2||data.friends||data.followers_v2||data.following_v2))||[];
+  if(!Array.isArray(items))return 0;
+  agg.coverage.friends=true;let n=0;
+  for(const f of items){
+    if(!f||typeof f!=='object')continue;
+    const ts=toTs(f.timestamp);const name=cleanName(f.name||'');
+    if(!ts||!name)continue;
+    if(agg.dedupe('friend|'+ts+'|'+normKey(name)))continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());
+    ys.friendsAdded++;n++;
+  }
+  return n;
+}
+function parseSearch(agg,data){
+  const items=(data&&data.searches_v2)||[];
+  if(!Array.isArray(items))return 0;
+  agg.coverage.search=true;let n=0;
+  for(const s of items){const ts=toTs(s&&s.timestamp);if(!ts)continue;
+    if(agg.dedupe('search|'+ts+'|'+hashStr(JSON.stringify(s.data||''))))continue;
+    agg.year(new Date(ts*1000).getFullYear()).searches++;n++;}
+  return n;
+}
+function parseMessages(agg,data,path){
+  if(!data||!Array.isArray(data.messages))return 0;
+  agg.coverage.messages=true;
+  const participants=(Array.isArray(data.participants)?data.participants:[])
+    .map(p=>cleanName(p&&p.name)).filter(Boolean);
+  const title=cleanName(data.title||'');
+  const threadKey=hashStr((path||title)+'|'+participants.map(normKey).sort().join(','));
+  let n=0;
+  for(const msg of data.messages){
+    if(!msg||typeof msg!=='object')continue;
+    const ts=toTs(msg.timestamp_ms||msg.timestamp);
+    if(!ts)continue;
+    const sender=cleanName(msg.sender_name||'');
+    const content=typeof msg.content==='string'?fixMojibake(msg.content):'';
+    if(agg.dedupe('msg|'+threadKey+'|'+ts+'|'+normKey(sender)+'|'+hashStr(content)))continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());
+    n++;ys.messagesTotal++;
+    if(sender)bump(ys.senderCounts,normKey(sender));
+    let th=ys.threads.get(threadKey);
+    if(!th){th={title,participants:new Set(participants),total:0,bySender:new Map(),reactions:0,first:ts,last:ts};ys.threads.set(threadKey,th);}
+    th.total++;if(sender)bump(th.bySender,normKey(sender));
+    if(ts<th.first)th.first=ts;if(ts>th.last)th.last=ts;
+    const reactions=Array.isArray(msg.reactions)?msg.reactions:[];
+    th.reactions+=reactions.length;
+    if(reactions.length&&(!ys.mostReactedMessage||reactions.length>ys.mostReactedMessage.reactions))
+      ys.mostReactedMessage={reactions:reactions.length,ts,sender};
+    if(String(msg.type||'').toLowerCase()==='call')ys.calls++;
+    const selfKnown=!!agg.selfName;
+    const isSelf=selfKnown&&sender&&normKey(sender)===normKey(agg.selfName);
+    if(isSelf){
+      ys.messagesSent++;recordActivity(ys,ts);
+      if(content)analyzeOwnText(agg,ys,content,'message');
+    }else if(sender){
+      if(selfKnown){ys.messagesReceived++;personEntry(ys,sender).messagesFrom++;}
+      else if(content)analyzeSenderText(agg,ys,sender,content);
+    }
+    if(Array.isArray(msg.photos))ys.photos+=0; // message media not counted as posts
+  }
+  return n;
+}
+function parseGenericCount(agg,data,kind){
+  // Groups / events: count timestamped entries when the shape allows it.
+  let items=[];
+  if(Array.isArray(data))items=data;
+  else if(data&&typeof data==='object'){
+    for(const k of Object.keys(data))if(Array.isArray(data[k])){items=data[k];break;}
+  }
+  if(!items.length)return 0;
+  agg.coverage[kind]=true;let n=0;
+  for(const it of items){
+    const ts=toTs(it&&(it.timestamp||it.join_timestamp||it.creation_timestamp));
+    if(!ts)continue;
+    if(agg.dedupe(kind+'|'+ts+'|'+hashStr(JSON.stringify(it).slice(0,200))))continue;
+    const ys=agg.year(new Date(ts*1000).getFullYear());
+    if(kind==='groups')ys.groupJoins++;else ys.eventResponses++;
+    n++;
+  }
+  return n;
+}
+function ingestJson(agg,path,data){
+  const kind=detectKind(data,classifyPath(path));
+  switch(kind){
+    case 'profile':return{kind,count:parseProfile(agg,data)?1:0};
+    case 'posts':return{kind,count:parsePosts(agg,data)};
+    case 'comments':return{kind,count:parseComments(agg,data)};
+    case 'reactions':return{kind,count:parseReactions(agg,data)};
+    case 'comments_reactions':{
+      let c=0;if(data&&(data.comments_v2||data.comments))c+=parseComments(agg,data);
+      if(data&&(data.reactions_v2||data.reactions))c+=parseReactions(agg,data);
+      return{kind,count:c};}
+    case 'messages':return{kind,count:parseMessages(agg,data,path)};
+    case 'friends':return{kind,count:parseFriends(agg,data)};
+    case 'search':return{kind,count:parseSearch(agg,data)};
+    case 'groups':case 'events':return{kind,count:parseGenericCount(agg,data,kind)};
+    default:return{kind:'json',count:0};
+  }
+}
+FBW.classifyPath=classifyPath;FBW.ingestJson=ingestJson;
+
+/* ---------------- Finalize / derive stats ---------------- */
+function topEntries(map,limit,min){
+  return [...map.entries()].filter(([,v])=>v>=(min||1))
+    .sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]))).slice(0,limit||5);
+}
+function finalizeYear(agg,ys){
+  if(ys._finalized)return ys._finalized;
+  const selfKey=normKey(agg.selfName||'');
+  // If profile was missing, infer owner as the most frequent message sender.
+  let inferredSelf='';
+  if(!selfKey&&ys.senderCounts.size){
+    inferredSelf=topEntries(ys.senderCounts,1)[0][0];
+    ys.messagesSent=ys.senderCounts.get(inferredSelf)||0;
+    ys.messagesReceived=Math.max(0,ys.messagesTotal-ys.messagesSent);
+    const w=ys.wordsBySender.get(inferredSelf);
+    if(w)for(const [word,c] of w)bump(ys.words,word,c);
+    // Activity timing for sent messages is unavailable in this fallback;
+    // month/hour charts then reflect posts/comments/reactions only.
+  }
+  const effectiveSelf=selfKey||inferredSelf;
+  // People: exchange counts from threads.
+  for(const th of ys.threads.values()){
+    const selfInThread=th.bySender.get(effectiveSelf)||0;
+    for(const name of th.participants){
+      const k=normKey(name);if(!k||k===effectiveSelf)continue;
+      const p=personEntry(ys,name);
+      p.threads.add(th);
+      const fromThem=th.bySender.get(k)||0;
+      p.exchange+=fromThem+(th.participants.size===2?selfInThread:0);
+      if(!agg.selfName)p.messagesFrom+=fromThem;
+    }
+    // Senders who are no longer listed as participants still count.
+    for(const [k,c] of th.bySender){
+      if(k===effectiveSelf)continue;
+      if(![...th.participants].some(n=>normKey(n)===k)){
+        const p=personEntry(ys,k);p.exchange+=c;if(!agg.selfName)p.messagesFrom+=c;
+      }
+    }
+  }
+  const people=[...ys.people.values()]
+    .map(p=>({...p,score:p.exchange+p.reactionsFrom*2+p.commentsFrom*2,threadCount:p.threads.size}))
+    .filter(p=>p.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+  const busiestMonth=ys.months.indexOf(Math.max(...ys.months));
+  const busiestHour=ys.hours.indexOf(Math.max(...ys.hours));
+  const busiestWeekday=ys.weekdays.indexOf(Math.max(...ys.weekdays));
+  let busiestDay=null;
+  for(const [k,v] of ys.days)if(!busiestDay||v>busiestDay.count)busiestDay={key:k,count:v};
+  // Longest active streak (consecutive calendar days with own activity)
+  const dayNums=[...ys.days.keys()].map(k=>{const[a,b,c]=k.split('-').map(Number);return Date.UTC(a,b,c)/86400000;}).sort((a,b)=>a-b);
+  let streak=dayNums.length?1:0,run=streak;
+  for(let i=1;i<dayNums.length;i++){run=dayNums[i]===dayNums[i-1]+1?run+1:1;streak=Math.max(streak,run);}
+  const nightCount=ys.hours.slice(22).reduce((a,b)=>a+b,0)+ys.hours.slice(0,5).reduce((a,b)=>a+b,0);
+  const morningCount=ys.hours.slice(5,11).reduce((a,b)=>a+b,0);
+  let longestThread=null;
+  for(const th of ys.threads.values())if(!longestThread||th.total>longestThread.total)longestThread=th;
+  const result={
+    year:ys.year,raw:ys,people,
+    topWords:topEntries(ys.words,8,2),topPhrases:topEntries(ys.phrases,5,3),
+    topReactions:topEntries(ys.reactionTypes,6,1),topEmojis:topEntries(ys.emojis,5,2),
+    busiestMonth,busiestMonthCount:ys.months[busiestMonth],
+    busiestHour,busiestHourCount:ys.hours[busiestHour],
+    busiestWeekday,busiestDay,streak,activeDays:ys.days.size,
+    nightShare:ys.activity?nightCount/ys.activity:0,
+    morningShare:ys.activity?morningCount/ys.activity:0,
+    longestThread:longestThread?{title:longestThread.title,total:longestThread.total,participants:[...longestThread.participants]}:null,
+    inferredSelf:!agg.selfName&&!!inferredSelf
+  };
+  ys._finalized=result;
+  return result;
+}
+function personalityFor(agg,fin){
+  const ys=fin.raw;const traits=[];
+  const totalOwn=ys.posts+ys.comments+ys.reactionsGiven+ys.messagesSent;
+  if(fin.nightShare>=0.25)traits.push({title:'Certified Night Owl 🦉',evidence:Math.round(fin.nightShare*100)+'% of your activity happened between 10pm and 5am.'});
+  else if(fin.morningShare>=0.35)traits.push({title:'Early Bird Energy 🌅',evidence:Math.round(fin.morningShare*100)+'% of your activity landed before 11am.'});
+  if(ys.comments>ys.posts*2&&ys.comments>=10)traits.push({title:'Comment Section Royalty 👑',evidence:'You commented '+fmt(ys.comments)+' times vs '+fmt(ys.posts)+' posts. The timeline talks, you answer.'});
+  else if(ys.posts>ys.comments&&ys.posts>=10)traits.push({title:'Main Character Poster 🌟',evidence:fmt(ys.posts)+' posts and only '+fmt(ys.comments)+' comments. You came to be heard.'});
+  if(ys.reactionsGiven>totalOwn*0.45&&ys.reactionsGiven>=20)traits.push({title:'Reaction Merchant ❤️',evidence:fmt(ys.reactionsGiven)+' reactions given. Supportive, swift, slightly unhinged.'});
+  if(ys.messagesSent>totalOwn*0.55&&ys.messagesSent>=50)traits.push({title:'Inbox Heavyweight 💬',evidence:fmt(ys.messagesSent)+' messages sent. Your thumbs deserve a holiday.'});
+  if(ys.posts&&ys.postWords/ys.posts>=60)traits.push({title:'Essayist in Disguise ✍️',evidence:'Your posts averaged '+Math.round(ys.postWords/ys.posts)+' words. Short-form could never.'});
+  else if(ys.posts>=10&&ys.postWords/ys.posts<=12)traits.push({title:'One-Liner Assassin 🎯',evidence:'Your posts averaged just '+Math.max(1,Math.round(ys.postWords/ys.posts))+' words. Say less, mean more.'});
+  if(ys.emojiTotal>=100)traits.push({title:'Emoji Fluent 😂',evidence:fmt(ys.emojiTotal)+' emojis across your own posts, comments and messages.'});
+  if(fin.streak>=14)traits.push({title:'Streak Keeper 🔥',evidence:fin.streak+' days in a row with activity. Consistency is a personality trait now.'});
+  if(ys.questions>=50)traits.push({title:'Chief Question Asker ❓',evidence:fmt(ys.questions)+' question marks in your own writing. Curiosity level: investigative.'});
+  if(!traits.length&&totalOwn>0)traits.push({title:'Balanced Timeline Citizen ⚖️',evidence:fmt(totalOwn)+' posts, comments, reactions and messages — no single habit dominated your year.'});
+  return traits.slice(0,4);
+}
+FBW.finalizeYear=finalizeYear;FBW.personalityFor=personalityFor;FBW.topEntries=topEntries;
+
+/* ---------------- ZIP reading (no libraries) ----------------
+   Reads the central directory, then extracts only the entries we need,
+   one at a time, so multi-hundred-MB exports don't blow up memory.
+   Media files inside the zip are never decompressed. */
+async function readZipEntries(blob){
+  const size=blob.size;
+  if(size<22)throw new Error('That zip file looks empty or corrupted.');
+  const tailLen=Math.min(size,65557);
+  const tail=new DataView(await blob.slice(size-tailLen,size).arrayBuffer());
+  let eocd=-1;
+  for(let i=tail.byteLength-22;i>=0;i--){if(tail.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('Could not find the zip directory — the file may be corrupted or not a zip.');
+  let count=tail.getUint16(eocd+10,true);
+  let cdSize=tail.getUint32(eocd+12,true);
+  let cdOffset=tail.getUint32(eocd+16,true);
+  // ZIP64 locator / record
+  if(count===0xffff||cdOffset===0xffffffff||cdSize===0xffffffff){
+    let loc=-1;
+    for(let i=tail.byteLength-20;i>=0;i--){if(tail.getUint32(i,true)===0x07064b50){loc=i;break;}}
+    if(loc>=0){
+      const recOffset=Number(tail.getBigUint64(loc+8,true));
+      const rec=new DataView(await blob.slice(recOffset,recOffset+56).arrayBuffer());
+      if(rec.getUint32(0,true)===0x06064b50){
+        count=Number(rec.getBigUint64(32,true));
+        cdSize=Number(rec.getBigUint64(40,true));
+        cdOffset=Number(rec.getBigUint64(48,true));
+      }
+    }
+  }
+  const cd=new DataView(await blob.slice(cdOffset,cdOffset+cdSize).arrayBuffer());
+  const entries=[];let p=0;const dec=new TextDecoder('utf-8');
+  for(let i=0;i<count&&p+46<=cd.byteLength;i++){
+    if(cd.getUint32(p,true)!==0x02014b50)break;
+    const method=cd.getUint16(p+10,true);
+    let compSize=cd.getUint32(p+20,true);
+    let uncompSize=cd.getUint32(p+24,true);
+    const nameLen=cd.getUint16(p+28,true);
+    const extraLen=cd.getUint16(p+30,true);
+    const commentLen=cd.getUint16(p+32,true);
+    let localOffset=cd.getUint32(p+42,true);
+    const nameBytes=new Uint8Array(cd.buffer,cd.byteOffset+p+46,nameLen);
+    const name=dec.decode(nameBytes);
+    // ZIP64 extra field (0x0001): values appear in order uncomp, comp, offset
+    let ep=p+46+nameLen;const eEnd=ep+extraLen;
+    while(ep+4<=eEnd){
+      const tag=cd.getUint16(ep,true),len=cd.getUint16(ep+2,true);
+      if(tag===0x0001){
+        let q=ep+4;
+        if(uncompSize===0xffffffff){uncompSize=Number(cd.getBigUint64(q,true));q+=8;}
+        if(compSize===0xffffffff){compSize=Number(cd.getBigUint64(q,true));q+=8;}
+        if(localOffset===0xffffffff){localOffset=Number(cd.getBigUint64(q,true));}
+      }
+      ep+=4+len;
+    }
+    entries.push({path:name,method,compSize,uncompSize,localOffset,blob});
+    p+=46+nameLen+extraLen+commentLen;
+  }
+  if(!entries.length)throw new Error('That zip contains no readable files.');
+  return entries;
+}
+async function zipEntryText(entry){
+  const head=new DataView(await entry.blob.slice(entry.localOffset,entry.localOffset+30).arrayBuffer());
+  if(head.getUint32(0,true)!==0x04034b50)throw new Error('Corrupted zip entry: '+entry.path);
+  const nameLen=head.getUint16(26,true),extraLen=head.getUint16(28,true);
+  const dataStart=entry.localOffset+30+nameLen+extraLen;
+  const slice=entry.blob.slice(dataStart,dataStart+entry.compSize);
+  if(entry.method===0)return await slice.text();
+  if(entry.method===8){
+    if(typeof DecompressionStream==='undefined')
+      throw new Error('This browser cannot unzip files. Please unzip the export first, then choose the folder.');
+    const stream=slice.stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(stream).text();
+  }
+  throw new Error('Unsupported zip compression method '+entry.method+' for '+entry.path);
+}
+FBW.readZipEntries=readZipEntries;FBW.zipEntryText=zipEntryText;
+
+/* ---------------- ZIP writing (store-only) + PDF ---------------- */
+const CRC_TABLE=(()=>{const t=new Int32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c;}return t;})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+function buildZip(files){ // files: [{name, data:Uint8Array}]
+  const enc=new TextEncoder();const chunks=[];const central=[];let offset=0;
+  const now=new Date();
+  const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  const dosDate=(((Math.max(0,now.getFullYear()-1980))&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  for(const f of files){
+    const name=enc.encode(f.name);const crc=crc32(f.data);
+    const local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true);local.setUint16(10,dosTime,true);local.setUint16(12,dosDate,true);
+    local.setUint32(14,crc,true);local.setUint32(18,f.data.length,true);local.setUint32(22,f.data.length,true);
+    local.setUint16(26,name.length,true);local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer),name,f.data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,dosTime,true);cen.setUint16(14,dosDate,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,f.data.length,true);cen.setUint32(24,f.data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+f.data.length;
+  }
+  const cdStart=offset;let cdSize=0;for(const c of central)cdSize+=c.length;
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,cdStart,true);
+  const all=[...chunks,...central,new Uint8Array(end.buffer)];
+  const total=all.reduce((a,c)=>a+c.length,0);const out=new Uint8Array(total);let p=0;
+  for(const c of all){out.set(c,p);p+=c.length;}
+  return out;
+}
+function buildPdf(jpegs,width,height){ // jpegs: [{data:Uint8Array,w,h}]
+  const enc=new TextEncoder();const parts=[];const offsets=[];let pos=0;
+  const push=b=>{parts.push(b);pos+=b.length;};
+  const pushStr=s=>push(enc.encode(s));
+  pushStr('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
+  const objCount=2+jpegs.length*3;
+  const pageIds=jpegs.map((_,i)=>3+i*3);
+  const beginObj=id=>{offsets[id]=pos;pushStr(id+' 0 obj\n');};
+  beginObj(1);pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  beginObj(2);pushStr('<< /Type /Pages /Kids ['+pageIds.map(id=>id+' 0 R').join(' ')+'] /Count '+jpegs.length+' >>\nendobj\n');
+  jpegs.forEach((jpg,i)=>{
+    const pageId=3+i*3,contentId=pageId+1,imageId=pageId+2;
+    beginObj(pageId);
+    pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /XObject << /Im'+i+' '+imageId+' 0 R >> >> /Contents '+contentId+' 0 R >>\nendobj\n');
+    const content='q '+width+' 0 0 '+height+' 0 0 cm /Im'+i+' Do Q\n';
+    beginObj(contentId);pushStr('<< /Length '+content.length+' >>\nstream\n'+content+'endstream\nendobj\n');
+    beginObj(imageId);
+    pushStr('<< /Type /XObject /Subtype /Image /Width '+jpg.w+' /Height '+jpg.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.data.length+' >>\nstream\n');
+    push(jpg.data);pushStr('\nendstream\nendobj\n');
+  });
+  const xrefPos=pos;
+  pushStr('xref\n0 '+(objCount+1)+'\n0000000000 65535 f \n');
+  for(let id=1;id<=objCount;id++)pushStr(String(offsets[id]||0).padStart(10,'0')+' 00000 n \n');
+  pushStr('trailer\n<< /Size '+(objCount+1)+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n');
+  const total=parts.reduce((a,c)=>a+c.length,0);const out=new Uint8Array(total);let p=0;
+  for(const c of parts){out.set(c,p);p+=c.length;}
+  return out;
+}
+FBW.buildZip=buildZip;FBW.buildPdf=buildPdf;FBW.crc32=crc32;
+
+/* ---------------- Slide model ----------------
+   One model drives both the on-screen story and the exported images,
+   so downloads always match what the user saw, at a fixed 1080×1920. */
+const THEMES=[
+  {bg:['#0a1e4a','#1877f2','#00f0ff'],accent:'#00f0ff'},
+  {bg:['#052e16','#1db954','#facc15'],accent:'#1ed760'},
+  {bg:['#2a081d','#ff007a','#ff5e1a'],accent:'#ff5e1a'},
+  {bg:['#1a0b2e','#9d4edd','#ff007a'],accent:'#c084fc'},
+  {bg:['#082f2e','#0d9488','#1ed760'],accent:'#2dd4bf'},
+  {bg:['#2e1065','#6d28d9','#00f0ff'],accent:'#a78bfa'},
+  {bg:['#3b0764','#db2777','#facc15'],accent:'#f472b6'},
+  {bg:['#111827','#1877f2','#1ed760'],accent:'#4599ff'}
+];
+const REACTION_EMOJI={LIKE:'👍',LOVE:'❤️',HAHA:'😂',WOW:'😮',SAD:'😢',ANGRY:'😡',CARE:'🤗',PRIDE:'🏳️‍🌈'};
+function slide(o){return Object.assign({emoji:'✨',kicker:'',title:'',big:'',sub:'',rows:null,bars:null,foot:'',theme:0},o);}
+function buildAutoSlides(agg,fin,opts){
+  const ys=fin.raw;const cov=agg.coverage;const year=fin.year;
+  const name=agg.selfName||opts.name||'Your';
+  const slides=[];
+  slides.push(slide({emoji:'🎉',kicker:'Facebook Wrapped',title:String(year),big:'',theme:0,
+    sub:(agg.selfName?agg.selfName+' — ':'')+'your year in posts, comments, reactions and late-night messages.',
+    foot:opts.demo?'Demo data — upload your export for your real Wrapped.':'Computed locally from your own Facebook export.'}));
+  // Year in numbers
+  const numRows=[];
+  if(cov.posts)numRows.push({label:'Posts',value:fmt(ys.posts)});
+  if(cov.comments)numRows.push({label:'Comments',value:fmt(ys.comments)});
+  if(cov.reactions)numRows.push({label:'Reactions given',value:fmt(ys.reactionsGiven)});
+  if(cov.messages)numRows.push({label:'Messages sent',value:fmt(ys.messagesSent)});
+  if(cov.friends&&ys.friendsAdded)numRows.push({label:'New friends',value:fmt(ys.friendsAdded)});
+  if(numRows.length)slides.push(slide({emoji:'🧮',kicker:'The headline numbers',title:'Your '+year+' in numbers',
+    rows:numRows.slice(0,5),theme:1,
+    sub:fmt(ys.activity)+' moments of activity across '+fmt(fin.activeDays)+' different days.'}));
+  // Monthly chart
+  if(ys.activity>=12)slides.push(slide({emoji:'📈',kicker:'Your rhythm',title:MONTHS[fin.busiestMonth]+' was your loudest month',
+    bars:{labels:MONTHS_S,values:ys.months},theme:2,
+    sub:fmt(fin.busiestMonthCount)+' posts, comments, reactions and messages in '+MONTHS[fin.busiestMonth]+' alone.'}));
+  // Clock + weekday
+  if(ys.activity>=12)slides.push(slide({emoji:fin.nightShare>=0.25?'🦉':'⏰',kicker:'Prime time',title:'You peak at '+hourLabel(fin.busiestHour),
+    big:DAYS[fin.busiestWeekday]+'s',theme:3,
+    sub:'Your busiest hour was '+hourLabel(fin.busiestHour)+'–'+hourLabel((fin.busiestHour+1)%24)+', and '+DAYS[fin.busiestWeekday]+' was your most active day of the week.'}));
+  if(fin.busiestDay&&fin.busiestDay.count>=5){
+    const[a,b,c]=fin.busiestDay.key.split('-').map(Number);
+    slides.push(slide({emoji:'🔥',kicker:'One legendary day',title:dateLabel(Date.UTC(a,b,c)/1000),
+      big:fmt(fin.busiestDay.count),theme:2,
+      sub:'posts, comments, reactions and messages in a single day. Something was definitely happening.'}));
+  }
+  if(fin.streak>=5)slides.push(slide({emoji:'⛓️',kicker:'Consistency check',title:'Your longest streak',
+    big:fin.streak+' days',theme:4,sub:'in a row with at least one post, comment, reaction or message. The algorithm could never.'}));
+  // People
+  if(fin.people.length)slides.push(slide({emoji:'💬',kicker:'Your inner circle',title:'Most interacted with',
+    rows:fin.people.slice(0,5).map(p=>({label:p.name,value:fmt(p.exchange)+' msgs'})),theme:5,
+    sub:fin.people[0].name+' takes the crown — '+fmt(fin.people[0].exchange)+' messages exchanged this year.',
+    foot:'Ranked by messages exchanged in your export. Private message contents are never shown.'}));
+  // Words
+  if(fin.topWords.length)slides.push(slide({emoji:'🗣️',kicker:'Your vocabulary',title:'Your most-used word',
+    big:'“'+fin.topWords[0][0]+'”',theme:6,
+    rows:fin.topWords.slice(0,5).map(([w,c])=>({label:w,value:fmt(c)+'×'})),
+    sub:'Counted from your own posts, comments and sent messages only.'}));
+  if(fin.topPhrases.length&&fin.topPhrases[0][1]>=3)slides.push(slide({emoji:'🔁',kicker:'Catchphrase alert',title:'Your signature phrase',
+    big:'“'+fin.topPhrases[0][0]+'”',theme:1,
+    sub:'You wrote it '+fmt(fin.topPhrases[0][1])+' times. Put it on a T-shirt.'}));
+  // Reactions
+  if(cov.reactions&&ys.reactionsGiven>0){
+    const top=fin.topReactions[0];
+    slides.push(slide({emoji:(top&&REACTION_EMOJI[top[0]])||'❤️',kicker:'Reaction report',title:'You reacted '+fmt(ys.reactionsGiven)+' times',
+      rows:fin.topReactions.slice(0,5).map(([t,c])=>({label:(REACTION_EMOJI[t]||'•')+' '+t.charAt(0)+t.slice(1).toLowerCase(),value:fmt(c)})),
+      theme:7,sub:top?('Your signature move: the '+top[0].toLowerCase()+' ('+fmt(top[1])+' times).'):''}));
+  }
+  // Posts deep dive
+  if(cov.posts&&ys.posts>0){
+    const avg=ys.postWords&&ys.posts?Math.round(ys.postWords/ys.posts):0;
+    slides.push(slide({emoji:'📝',kicker:'Poster behaviour',title:fmt(ys.posts)+' posts this year',
+      big:avg?avg+' words':'',theme:0,
+      sub:(avg?'Average post length. ':'')+(ys.photos?fmt(ys.photos)+' photos and '+fmt(ys.videos)+' videos shared. ':'')+
+        (ys.longestPost?'Your longest post ran to '+fmt(ys.longestPost.words)+' words on '+dateLabel(ys.longestPost.ts)+'.':'')}));
+    if(ys.mostReactedPost)slides.push(slide({emoji:'🏆',kicker:'Most loved post',title:'Your most-reacted post',
+      big:fmt(ys.mostReactedPost.reactions)+' reactions',theme:2,
+      sub:'Posted '+dateLabel(ys.mostReactedPost.ts)+'.'+(opts.excerpts&&ys.mostReactedPost.excerpt?' “'+ys.mostReactedPost.excerpt+'”':'')}));
+    else if(opts.excerpts&&ys.longestPost&&ys.longestPost.excerpt)slides.push(slide({emoji:'📌',kicker:'The big one',title:'Your longest post',
+      sub:'“'+ys.longestPost.excerpt+'”',theme:3,foot:fmt(ys.longestPost.words)+' words · '+dateLabel(ys.longestPost.ts)}));
+  }
+  // Memorable interactions (counts/dates only — never message text)
+  const memRows=[];
+  if(fin.longestThread&&fin.longestThread.total>=20)
+    memRows.push({label:'Longest conversation',value:fmt(fin.longestThread.total)+' msgs'});
+  if(ys.mostReactedMessage&&ys.mostReactedMessage.reactions>=2)
+    memRows.push({label:'Most-reacted message',value:fmt(ys.mostReactedMessage.reactions)+' reactions'});
+  if(ys.calls>0)memRows.push({label:'Calls in Messenger',value:fmt(ys.calls)});
+  if(cov.friends&&ys.friendsAdded>0)memRows.push({label:'New friends added',value:fmt(ys.friendsAdded)});
+  if(memRows.length)slides.push(slide({emoji:'💎',kicker:'Memorable moments',title:'The moments that stuck',
+    rows:memRows,theme:4,
+    sub:ys.mostReactedMessage&&ys.mostReactedMessage.reactions>=2
+      ?'One message on '+dateLabel(ys.mostReactedMessage.ts)+' collected '+fmt(ys.mostReactedMessage.reactions)+' reactions. Iconic behaviour.'
+      :'Small numbers, big feelings.'}));
+  // Personality
+  const traits=personalityFor(agg,fin);
+  if(traits.length)slides.push(slide({emoji:'🧬',kicker:'Personality verdict',title:traits[0].title,theme:6,
+    rows:traits.slice(1).map(t=>({label:t.title,value:''})),
+    sub:traits[0].evidence,foot:'Based strictly on patterns in your export — no vibes were fabricated.'}));
+  // Summary
+  const sumRows=[];
+  if(fin.people.length)sumRows.push({label:'💬 #1 person',value:fin.people[0].name});
+  if(fin.topWords.length)sumRows.push({label:'🗣️ #1 word',value:fin.topWords[0][0]});
+  if(ys.activity)sumRows.push({label:'📈 Loudest month',value:MONTHS[fin.busiestMonth]});
+  if(traits.length)sumRows.push({label:'🧬 Personality',value:traits[0].title.replace(/\s+\S+$/,'')});
+  if(cov.messages)sumRows.push({label:'✉️ Messages sent',value:fmt(ys.messagesSent)});
+  slides.push(slide({emoji:'✨',kicker:'Facebook Wrapped '+year,title:(agg.selfName||opts.name||'Your')+' — wrapped.',
+    rows:sumRows.slice(0,5),theme:0,summary:true,
+    sub:'That’s your '+year+'. Same time next year?'}));
+  return slides;
+}
+FBW.buildAutoSlides=buildAutoSlides;
+
+/* ---------------- Manual bonus picks (preserved from original) ---------------- */
+const CATEGORIES=[
+  {id:'c1',num:1,tab:'singles',type:'single',emoji:'⭐',title:'Most favorite account',placeholder:'@handle or name'},
+  {id:'c2',num:2,tab:'singles',type:'single',emoji:'💬',title:'The person you talked to the most',placeholder:'@handle or name'},
+  {id:'c3',num:3,tab:'singles',type:'single',emoji:'🗣️',title:'Most used word',placeholder:'Word or slang'},
+  {id:'c4',num:4,tab:'singles',type:'single',emoji:'⚽',title:'Favorite football account',placeholder:'@handle or name'},
+  {id:'c5',num:5,tab:'singles',type:'single',emoji:'🎤',title:'Favourite artist',placeholder:'Artist name'},
+  {id:'c6',num:6,tab:'singles',type:'single',emoji:'🎰',title:'Favorite punter',placeholder:'@handle or name'},
+  {id:'c7',num:7,tab:'singles',type:'single',emoji:'🔥',title:'Top banger boy',placeholder:'@handle or name'},
+  {id:'c8',num:8,tab:'singles',type:'single',emoji:'🎧',title:'Most played song',placeholder:'Song - Artiste'},
+  {id:'c9',num:9,tab:'singles',type:'single',emoji:'💿',title:'Most played album',placeholder:'Album name'},
+  {id:'c10',num:10,tab:'singles',type:'single',emoji:'💥',title:'Favourite crash out account',placeholder:'@handle or name'},
+  {id:'c11',num:11,tab:'singles',type:'single',emoji:'💩',title:'Favorite shit posting account',placeholder:'@handle or name'},
+  {id:'c12',num:12,tab:'singles',type:'single',emoji:'🎓',title:'Favorite scholar',placeholder:'@handle or name'},
+  {id:'c13',num:13,tab:'lists',type:'list',count:5,emoji:'📝',title:'Top 5 most used words',placeholder:'Word or slang'},
+  {id:'c14',num:14,tab:'lists',type:'list',count:5,emoji:'⚽',title:'Top 5 football accounts',placeholder:'@handle or name'},
+  {id:'c15',num:15,tab:'lists',type:'list',count:5,emoji:'🎵',title:'Top 5 favorite musicians',placeholder:'Musician name'},
+  {id:'c16',num:16,tab:'lists',type:'list',count:5,emoji:'🔥',title:'Top 5 banger boys',placeholder:'@handle or name'},
+  {id:'c17',num:17,tab:'lists',type:'list',count:5,emoji:'💥',title:'Top 5 crash out accounts',placeholder:'@handle or name'},
+  {id:'c18',num:18,tab:'lists',type:'list',count:5,emoji:'💩',title:'Top 5 shit posting accounts',placeholder:'@handle or name'},
+  {id:'c19',num:19,tab:'bonus',type:'list',count:5,emoji:'⭐',title:'Top 5 favorite accounts',placeholder:'@handle or name'},
+  {id:'c20',num:20,tab:'bonus',type:'list',count:5,emoji:'💬',title:'Top 5 most interacted accounts',placeholder:'@handle or name'},
+  {id:'c21',num:21,tab:'bonus',type:'list',count:5,emoji:'🤡',title:'Top 5 favorite fooling accounts',placeholder:'@handle or name'},
+  {id:'c22',num:22,tab:'bonus',type:'list',count:5,emoji:'🎧',title:'Top 5 most played songs',placeholder:'Song - Artiste'},
+  {id:'c23',num:23,tab:'bonus',type:'list',count:5,emoji:'💿',title:'Top 5 most played albums',placeholder:'Album name'},
+  {id:'c24',num:24,tab:'bonus',type:'list',count:5,emoji:'🎰',title:'Top 5 punters',placeholder:'@handle or name'},
+  {id:'c25',num:25,tab:'bonus',type:'list',count:5,emoji:'🙏',title:'Top 5 beggars',placeholder:'@handle or name'},
+  {id:'c26',num:26,tab:'bonus',type:'list',count:5,emoji:'🚨',title:'Top 5 sharp guys (allegedly)',placeholder:'@handle or name'},
+  {id:'c27',num:27,tab:'bonus',type:'list',count:5,emoji:'🛍️',title:'Top 5 business brands',placeholder:'Brand name'},
+  {id:'c28',num:28,tab:'bonus',type:'list',count:5,emoji:'📸',title:'Top 5 models',placeholder:'@handle or name'},
+  {id:'c29',num:29,tab:'bonus',type:'list',count:5,emoji:'🥹',title:'Top 5 feminists',placeholder:'@handle or name'},
+  {id:'c30',num:30,tab:'bonus',type:'list',count:5,emoji:'✌️',title:'Top 5 misogynists',placeholder:'@handle or name'},
+  {id:'c31',num:31,tab:'bonus',type:'list',count:5,emoji:'😍',title:'Top 5 crushes',placeholder:'@handle or name'},
+  {id:'c32',num:32,tab:'bonus',type:'list',count:5,emoji:'🙄',title:'Top 5 accounts you side-eye',placeholder:'@handle or name'}
+];
+function buildManualSlides(manual,year){
+  const out=[];
+  for(const cat of CATEGORIES){
+    const val=manual.entries[cat.id];
+    if(cat.type==='single'){
+      if(val&&String(val).trim())out.push(slide({emoji:cat.emoji,kicker:'#'+cat.num+' · Bonus pick',title:cat.title,
+        big:String(val).trim(),theme:cat.num%THEMES.length}));
+    }else{
+      const items=(Array.isArray(val)?val:[]).map(v=>v&&String(v).trim()).filter(Boolean);
+      if(items.length)out.push(slide({emoji:cat.emoji,kicker:'#'+cat.num+' · Bonus picks',title:cat.title,
+        rows:items.map((it,i)=>({label:it,value:'#'+(i+1)})),theme:cat.num%THEMES.length}));
+    }
+  }
+  return out;
+}
+FBW.CATEGORIES=CATEGORIES;FBW.buildManualSlides=buildManualSlides;
+
+/* ---------------- Canvas export renderer ----------------
+   Draws the same slide model at a fixed size (default 1080×1920),
+   so text is never cut off regardless of the phone/browser viewport. */
+function wrapText(ctx,text,maxWidth){
+  const words=String(text||'').split(/\s+/).filter(Boolean);const lines=[];let line='';
+  for(const w of words){
+    const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}
+    else line=test;
+    // Hard-split single overlong words (handles, URLs)
+    while(ctx.measureText(line).width>maxWidth&&line.length>1){
+      let cut=line.length-1;
+      while(cut>1&&ctx.measureText(line.slice(0,cut)).width>maxWidth)cut--;
+      lines.push(line.slice(0,cut));line=line.slice(cut);
+    }
+  }
+  if(line)lines.push(line);
+  return lines.length?lines:[''];
+}
+function fitFont(ctx,text,weight,family,startSize,maxWidth,maxLines){
+  let size=startSize;
+  while(size>28){
+    ctx.font=weight+' '+size+'px '+family;
+    const lines=wrapText(ctx,text,maxWidth);
+    if(lines.length<=maxLines)return{size,lines};
+    size-=6;
+  }
+  ctx.font=weight+' '+size+'px '+family;
+  return{size,lines:wrapText(ctx,text,maxWidth).slice(0,maxLines)};
+}
+const CANVAS_FONT='"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawSlide(canvas,s,opts){
+  opts=opts||{};
+  const W=canvas.width,H=canvas.height;const ctx=canvas.getContext('2d');
+  const theme=THEMES[s.theme%THEMES.length];
+  const u=W/1080; // unit scale
+  const grad=ctx.createLinearGradient(0,0,W*0.3,H);
+  grad.addColorStop(0,theme.bg[0]);grad.addColorStop(0.55,theme.bg[1]);grad.addColorStop(1,theme.bg[2]);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  // Decorative circles + grid
+  ctx.save();
+  ctx.globalAlpha=0.20;ctx.fillStyle='#ffffff';
+  ctx.beginPath();ctx.arc(W*0.88,H*0.10,W*0.34,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=0.13;
+  ctx.beginPath();ctx.arc(W*0.06,H*0.92,W*0.40,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=0.07;ctx.strokeStyle='#ffffff';ctx.lineWidth=2*u;
+  for(let x=0;x<=W;x+=72*u){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  ctx.restore();
+  const shade=ctx.createLinearGradient(0,0,0,H);
+  shade.addColorStop(0,'rgba(0,0,0,0.42)');shade.addColorStop(0.42,'rgba(0,0,0,0.16)');shade.addColorStop(1,'rgba(0,0,0,0.60)');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+
+  const cx=W/2,margin=92*u,maxW=W-margin*2;
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  // Brand row
+  ctx.fillStyle='rgba(0,0,0,0.45)';roundRect(ctx,margin,64*u,430*u,64*u,32*u);ctx.fill();
+  ctx.fillStyle='#1877f2';ctx.beginPath();ctx.arc(margin+40*u,96*u,24*u,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.font='900 '+34*u+'px '+CANVAS_FONT;ctx.textAlign='center';
+  ctx.fillText('f',margin+40*u,108*u);
+  ctx.textAlign='left';ctx.font='900 '+27*u+'px '+CANVAS_FONT;
+  ctx.fillText('FACEBOOK WRAPPED '+(opts.year||2026),margin+80*u,106*u);
+  ctx.textAlign='center';
+
+  // Measure content block, then centre it vertically.
+  const blocks=[];
+  if(s.emoji)blocks.push({type:'emoji',h:150*u});
+  if(s.kicker)blocks.push({type:'kicker',h:86*u});
+  let titleFit=null,bigFit=null,subLines=[];
+  if(s.title){titleFit=fitFont(ctx,s.title,'700',CANVAS_FONT,86*u,maxW,3);blocks.push({type:'title',h:titleFit.lines.length*titleFit.size*1.12+18*u});}
+  if(s.big){bigFit=fitFont(ctx,s.big,'700',CANVAS_FONT,150*u,maxW,3);blocks.push({type:'big',h:bigFit.lines.length*bigFit.size*1.08+16*u});}
+  if(s.rows&&s.rows.length)blocks.push({type:'rows',h:s.rows.length*118*u+10*u});
+  if(s.bars)blocks.push({type:'bars',h:430*u});
+  if(s.sub){ctx.font='500 '+40*u+'px '+CANVAS_FONT;subLines=wrapText(ctx,s.sub,maxW-40*u).slice(0,5);
+    blocks.push({type:'sub',h:subLines.length*56*u+22*u});}
+  const totalH=blocks.reduce((a,b)=>a+b.h,0);
+  let y=Math.max(210*u,(H-totalH)/2);
+  const bottomLimit=H-190*u;
+  if(y+totalH>bottomLimit)y=Math.max(190*u,bottomLimit-totalH);
+
+  for(const b of blocks){
+    if(b.type==='emoji'){
+      ctx.font=(118*u)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      ctx.fillText(s.emoji,cx,y+112*u);y+=b.h;
+    }else if(b.type==='kicker'){
+      ctx.font='900 '+29*u+'px '+CANVAS_FONT;
+      const label=s.kicker.toUpperCase();
+      const w=Math.min(maxW,ctx.measureText(label).width+64*u);
+      ctx.fillStyle='rgba(0,0,0,0.52)';roundRect(ctx,cx-w/2,y,w,62*u,31*u);ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=2*u;ctx.stroke();
+      ctx.fillStyle=theme.accent==='#1ed760'?'#ffffff':theme.accent;
+      // shrink kicker text if needed
+      let ks=29*u;while(ctx.measureText(label).width>w-48*u&&ks>18*u){ks-=2*u;ctx.font='900 '+ks+'px '+CANVAS_FONT;}
+      ctx.fillText(label,cx,y+42*u);y+=b.h;
+    }else if(b.type==='title'){
+      ctx.font='700 '+titleFit.size+'px '+CANVAS_FONT;ctx.fillStyle='#ffffff';
+      ctx.shadowColor='rgba(0,0,0,0.45)';ctx.shadowBlur=24*u;ctx.shadowOffsetY=4*u;
+      for(const line of titleFit.lines){y+=titleFit.size*1.12;ctx.fillText(line,cx,y);}
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;y+=18*u;
+    }else if(b.type==='big'){
+      ctx.font='700 '+bigFit.size+'px '+CANVAS_FONT;ctx.fillStyle='#ffffff';
+      ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=30*u;ctx.shadowOffsetY=6*u;
+      for(const line of bigFit.lines){y+=bigFit.size*1.08;ctx.fillText(line,cx,y);}
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;y+=16*u;
+    }else if(b.type==='rows'){
+      const rowW=Math.min(maxW,860*u),rowX=cx-rowW/2;
+      s.rows.forEach((row,i)=>{
+        const ry=y+i*118*u;
+        ctx.fillStyle='rgba(0,0,0,0.52)';roundRect(ctx,rowX,ry,rowW,102*u,34*u);ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,0.22)';ctx.lineWidth=2*u;ctx.stroke();
+        ctx.fillStyle='#1ed760';roundRect(ctx,rowX+22*u,ry+22*u,58*u,58*u,20*u);ctx.fill();
+        ctx.fillStyle='#04150a';ctx.font='900 '+34*u+'px '+CANVAS_FONT;
+        ctx.fillText(String(i+1),rowX+51*u,ry+64*u);
+        const value=row.value||'';
+        ctx.font='800 '+31*u+'px '+CANVAS_FONT;
+        const valueW=value?ctx.measureText(value).width+36*u:0;
+        ctx.textAlign='left';ctx.fillStyle='#ffffff';
+        let ls=40*u;ctx.font='800 '+ls+'px '+CANVAS_FONT;
+        const labelMax=rowW-120*u-valueW;
+        while(ctx.measureText(row.label).width>labelMax&&ls>26*u){ls-=3*u;ctx.font='800 '+ls+'px '+CANVAS_FONT;}
+        let label=row.label;
+        while(ctx.measureText(label).width>labelMax&&label.length>2)label=label.slice(0,-2);
+        if(label!==row.label)label=label.trim()+'…';
+        ctx.fillText(label,rowX+104*u,ry+66*u);
+        if(value){ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,0.82)';
+          ctx.font='800 '+31*u+'px '+CANVAS_FONT;ctx.fillText(value,rowX+rowW-28*u,ry+64*u);}
+        ctx.textAlign='center';
+      });
+      y+=b.h;
+    }else if(b.type==='bars'){
+      const vals=s.bars.values,max=Math.max(1,...vals);
+      const chartW=Math.min(maxW,880*u),chartX=cx-chartW/2,chartH=330*u,baseY=y+chartH;
+      const slot=chartW/vals.length,barW=slot*0.62;
+      vals.forEach((v,i)=>{
+        const bh=Math.max(10*u,(v/max)*chartH);
+        const bx=chartX+i*slot+(slot-barW)/2;
+        const bg=ctx.createLinearGradient(0,baseY-bh,0,baseY);
+        bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'rgba(255,255,255,0.45)');
+        ctx.fillStyle=bg;roundRect(ctx,bx,baseY-bh,barW,bh,12*u);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,0.92)';ctx.font='800 '+24*u+'px '+CANVAS_FONT;
+        ctx.fillText(s.bars.labels[i]||'',bx+barW/2,baseY+42*u);
+        if(v===max&&v>0){ctx.font='900 '+30*u+'px '+CANVAS_FONT;ctx.fillText(fmt(v),bx+barW/2,baseY-bh-16*u);}
+      });
+      y+=b.h;
+    }else if(b.type==='sub'){
+      ctx.font='500 '+40*u+'px '+CANVAS_FONT;ctx.fillStyle='rgba(255,255,255,0.94)';
+      ctx.shadowColor='rgba(0,0,0,0.55)';ctx.shadowBlur=16*u;
+      for(const line of subLines){y+=56*u;ctx.fillText(line,cx,y);}
+      ctx.shadowBlur=0;y+=22*u;
+    }
+  }
+  // Footer
+  ctx.font='700 '+27*u+'px '+CANVAS_FONT;ctx.fillStyle='rgba(255,255,255,0.78)';
+  const foot=s.foot||('Facebook Wrapped '+(opts.year||2026)+(opts.name?' · '+opts.name:''));
+  const footLines=wrapText(ctx,foot,maxW).slice(0,2);
+  footLines.forEach((line,i)=>ctx.fillText(line,cx,H-96*u+i*38*u));
+  return canvas;
+}
+FBW.drawSlide=drawSlide;FBW.wrapText=wrapText;
+
+/* ---------------- App state & UI ---------------- */
+const $=id=>typeof document!=='undefined'?document.getElementById(id):null;
+const APP={
+  agg:null,finalized:new Map(),year:2026,slides:[],slideIndex:0,
+  demo:false,processing:false,cancelled:false,report:null,
+  manual:{name:'',handle:'',entries:{}},manualTab:'singles',
+  autoPlay:true,timer:null,audioUrl:null,audioName:''
+};
+const MANUAL_KEY='fb_wrapped_manual_v3';
+const OLD_KEY='fb_wrapped_2026_v2';
+function toast(msg){
+  const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function loadManual(){
+  try{
+    let raw=localStorage.getItem(MANUAL_KEY);
+    if(!raw){ // migrate original app's saved picks
+      const old=localStorage.getItem(OLD_KEY);
+      if(old){const p=JSON.parse(old);APP.manual={name:p.recipientName||'',handle:p.recipientHandle||'',entries:p.entries||{}};saveManual();return;}
+    }
+    if(raw){const p=JSON.parse(raw);APP.manual={name:p.name||'',handle:p.handle||'',entries:p.entries||{}};}
+  }catch(e){/* storage unavailable */}
+}
+function saveManual(){
+  try{localStorage.setItem(MANUAL_KEY,JSON.stringify(APP.manual));}catch(e){}
+  updateManualCompletion();
+}
+function manualFilledCount(){
+  let n=0;for(const cat of CATEGORIES){const v=APP.manual.entries[cat.id];
+    if(cat.type==='single'&&v&&String(v).trim())n++;
+    if(cat.type==='list'&&Array.isArray(v)&&v.some(x=>x&&String(x).trim()))n++;}
+  return n;
+}
+function updateManualCompletion(){
+  const el=$('manual-completion');if(el)el.textContent=manualFilledCount()+'/'+CATEGORIES.length+' bonus picks filled';
+}
+function renderManual(){
+  const tabs=[['singles','👑 #1 Picks (1–12)'],['lists','🔥 Top Lists (13–18)'],['bonus','✨ Bonus Top 5s (19–32)'],['all','📋 Show all']];
+  $('manual-tabs').innerHTML=tabs.map(([id,label])=>
+    '<button type="button" role="tab" class="tab'+(APP.manualTab===id?' active':'')+'" data-tab="'+id+'">'+label+'</button>').join('');
+  $('manual-tabs').querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{APP.manualTab=b.dataset.tab;renderManual();}));
+  const list=APP.manualTab==='all'?CATEGORIES:CATEGORIES.filter(c=>c.tab===APP.manualTab);
+  $('manual-grid').innerHTML=list.map(cat=>{
+    if(cat.type==='single'){
+      return '<div class="manual-item"><h4>'+cat.emoji+' '+esc(cat.title)+' <span style="color:var(--muted)">#'+cat.num+'</span></h4>'+
+        '<input class="text-in" type="text" data-single="'+cat.id+'" value="'+esc(APP.manual.entries[cat.id]||'')+'" placeholder="'+esc(cat.placeholder)+'"></div>';
+    }
+    const arr=Array.isArray(APP.manual.entries[cat.id])?APP.manual.entries[cat.id]:[];
+    let inputs='';
+    for(let i=0;i<(cat.count||5);i++)
+      inputs+='<input class="text-in" type="text" data-list="'+cat.id+'" data-idx="'+i+'" value="'+esc(arr[i]||'')+'" placeholder="'+esc(cat.placeholder)+' #'+(i+1)+'">';
+    return '<div class="manual-item"><h4>'+cat.emoji+' '+esc(cat.title)+'</h4>'+inputs+'</div>';
+  }).join('');
+  $('manual-grid').querySelectorAll('[data-single]').forEach(inp=>inp.addEventListener('input',()=>{
+    APP.manual.entries[inp.dataset.single]=inp.value;saveManual();}));
+  $('manual-grid').querySelectorAll('[data-list]').forEach(inp=>inp.addEventListener('input',()=>{
+    const id=inp.dataset.list;if(!Array.isArray(APP.manual.entries[id]))APP.manual.entries[id]=Array(5).fill('');
+    APP.manual.entries[id][Number(inp.dataset.idx)]=inp.value;saveManual();}));
+  updateManualCompletion();
+}
+const SAMPLE_MANUAL={c1:'@AmakaCreates',c2:'@TobiVibes',c3:'Steeze',c4:'@FootballBanterNG',c5:'Burna Boy',c6:'@OddsMaster',c7:'@BangerLord',c8:'Higher - Burna Boy',c9:'I Told Them...',c10:'@ChaosKing',c11:'@ShitpostHQ',c12:'@ProfVibes',
+  c13:['Steeze','Composure','No gree','It is what it is','We move!'],c14:['@FootballBanterNG','@GoalNigeria','@TacticsBro','@ChelseaStanNG','@ArsenalBanter'],
+  c15:['Burna Boy','Rema','Asake','Wizkid','Ayra Starr'],c16:['@BangerLord','@CruiseKing','@ReplyGuy01','@QuoteKing','@TweetMachine'],
+  c17:['@ChaosKing','@CrashoutDaily','@NoFilterNG','@UnfilteredVibes','@RagePoster'],c18:['@ShitpostHQ','@MemePlugNG','@FoolingCentral','@AbsurdPosts','@BantsDaily'],
+  c19:['@AmakaCreates','@TobiVibes','@FootballBanterNG','@ProfVibes','@BangerLord'],c20:['@TobiVibes','@AmakaCreates','@CruiseKing','@MemePlugNG','@BantsDaily'],
+  c21:['@ShitpostHQ','@FoolingCentral','@MemePlugNG','@AbsurdPosts','@BantsDaily'],c22:['Higher - Burna Boy','HEHEHE - Rema','Active - Asake','Kese - Wizkid','Commas - Ayra Starr'],
+  c23:['I Told Them...','HEIS','Lungu Boy','Morayo','The Year I Turned 21'],c24:['@OddsMaster','@SlipDoctor','@SureBetNG','@OverUnderKing','@CashoutPlug'],
+  c25:['@GiveawayHunter','@Urgent2k','@AzaDropper','@DmForBlessing','@BrokeKing'],c26:['@DoubleYourCash','@CryptoGuru99','@FakeVendorNG','@DmForInvest','@SharpGuy01'],
+  c27:['@SlickWearsNG','@LagosGadgets','@FreshKicks','@GlowSkinNG','@ChopLifeFood'],c28:['@ZaraPoses','@VeeVibes','@DamiLooks','@KemiGlow','@TashaFit'],
+  c29:['@VoiceOfHer','@EqualRightsNG','@SisterHood','@BoldTakes','@SpeakUpQueen'],c30:['@AlphaPodcast','@RedPillDaily','@HotTakeBro','@TrollAccount','@RageBaitKing'],
+  c31:['@CrushOne','@CrushTwo','@CrushThree','@CrushFour','@CrushFive'],c32:['@PassOne','@PassTwo','@PassThree','@PassFour','@PassFive']};
+function parsePaste(text){
+  const keywordMap=[
+    ['c13',['top 5 words','top words','most used words','slangs']],['c14',['top 5 football','football accounts']],
+    ['c15',['top 5 musicians','top musicians','top 5 artists']],['c16',['top 5 banger','banger boys']],
+    ['c17',['top 5 crash','crash out accounts']],['c18',['top 5 shit','shit posting accounts']],
+    ['c19',['top 5 favorite accounts','top favorite accounts']],['c20',['top 5 most interacted','most interacted']],
+    ['c21',['top 5 fooling','fooling accounts']],['c22',['top 5 songs','most played songs']],
+    ['c23',['top 5 albums','most played albums']],['c24',['top 5 punters','punters']],
+    ['c25',['top 5 beggars','top 5 beggers','beggars','beggers']],['c26',['top 5 sharp','sharp guys','scammers']],
+    ['c27',['top 5 brands','business brands']],['c28',['top 5 models','models']],
+    ['c29',['top 5 feminists','feminists']],['c30',['top 5 misogynist','misogynist']],
+    ['c31',['top 5 crushes','crushes','crack']],['c32',['side-eye','side eye','less attractive']],
+    ['c1',['favorite account','favourite account','fav account']],['c2',['talked to','most talked','bestie']],
+    ['c3',['most used word','favorite word','slang','word']],['c4',['football account','football']],
+    ['c5',['favourite artist','favorite artist','artist','musician']],['c6',['punter']],
+    ['c7',['banger boy','banger']],['c8',['most played song','favorite song','song']],
+    ['c9',['most played album','favorite album','album']],['c10',['crash out','crashout']],
+    ['c11',['shit posting','shitpost']],['c12',['scholar']]
+  ];
+  let applied=0;
+  for(const rawLine of String(text||'').split(/\r?\n/)){
+    const line=rawLine.trim();if(!line)continue;
+    const sep=line.indexOf(':')!==-1?line.indexOf(':'):line.indexOf(' - ');
+    if(sep===-1)continue;
+    const label=line.slice(0,sep).trim().toLowerCase();
+    const value=line.slice(sep+(line[sep]===':'?1:3)).trim();
+    if(!value)continue;
+    if(label==='name'||label.endsWith(' name')){APP.manual.name=value;applied++;continue;}
+    if(label.includes('handle')||label.includes('username')){APP.manual.handle=value;applied++;continue;}
+    const hit=keywordMap.find(([,keys])=>keys.some(k=>label.includes(k)));
+    if(!hit)continue;
+    const cat=CATEGORIES.find(c=>c.id===hit[0]);if(!cat)continue;
+    if(cat.type==='list'){
+      const items=value.split(/,|;|\|/).map(v=>v.trim()).filter(Boolean).slice(0,cat.count||5);
+      const arr=Array(cat.count||5).fill('');items.forEach((it,i)=>arr[i]=it);
+      APP.manual.entries[cat.id]=arr;
+    }else APP.manual.entries[cat.id]=value;
+    applied++;
+  }
+  return applied;
+}
+
+/* ---------------- Ingest orchestration ---------------- */
+const MAX_JSON_BYTES=150*1024*1024;
+async function collectEntries(files){
+  // Returns [{path,size,getText}] for JSON/HTML candidates; counts the rest.
+  const entries=[];const report={zips:0,mediaSkipped:0,otherSkipped:0,html:0,zipErrors:[]};
+  for(const file of files){
+    const name=file.name||'file';
+    const path=file.webkitRelativePath||name;
+    if(/\.zip$/i.test(name)){
+      report.zips++;
+      try{
+        const zipEntries=await readZipEntries(file);
+        for(const ze of zipEntries){
+          if(ze.path.endsWith('/'))continue;
+          const kind=classifyPath(ze.path);
+          if(kind==='other'){report.mediaSkipped++;continue;}
+          entries.push({path:ze.path,size:ze.uncompSize,kind,getText:()=>zipEntryText(ze)});
+        }
+      }catch(e){report.zipErrors.push(name+': '+e.message);}
+    }else{
+      const kind=classifyPath(path);
+      if(kind==='other'){report.otherSkipped++;continue;}
+      entries.push({path,size:file.size,kind,getText:()=>file.text()});
+    }
+  }
+  const order={profile:0,posts:1,comments:2,reactions:3,comments_reactions:3,friends:4,messages:5,search:6,groups:7,events:7,json:8,html:9};
+  entries.sort((a,b)=>(order[a.kind]??8)-(order[b.kind]??8)||a.size-b.size);
+  return{entries,report};
+}
+async function processFiles(files){
+  if(APP.processing)return;
+  if(!files||!files.length)return;
+  APP.processing=true;APP.cancelled=false;APP.demo=false;
+  const card=$('progress-card');card.classList.remove('hidden');
+  $('results-card').classList.add('hidden');
+  $('progress-title').textContent='Reading your export…';
+  $('progress-detail').textContent='Opening files…';
+  $('progress-bar').style.width='2%';
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  const agg=createAggregator();
+  let report;
+  try{
+    const collected=await collectEntries(files);
+    report=Object.assign(collected.report,{filesSeen:collected.entries.length,parsed:0,records:0,skipped:[],htmlFiles:0,unknownJson:0});
+    const entries=collected.entries;
+    if(!entries.length){
+      throw new Error(report.zipErrors.length?report.zipErrors.join(' ')
+        :'No Facebook data files were found in that selection. Drop the .zip from Facebook, the unzipped folder, or JSON files from inside it.');
+    }
+    let done=0;
+    for(const entry of entries){
+      if(APP.cancelled)break;
+      done++;
+      if(done%4===0||done===entries.length){
+        const pct=Math.round(done/entries.length*100);
+        $('progress-bar').style.width=pct+'%';
+        $('progress-detail').textContent='Analysing '+entry.path.split('/').slice(-2).join('/');
+        $('progress-counts').textContent=done+' / '+entries.length+' data files · '+fmt(report.records)+' records so far';
+        await new Promise(r=>setTimeout(r,0)); // let the UI breathe / cancel register
+      }
+      if(entry.kind==='html'){report.htmlFiles++;continue;}
+      if(entry.size>MAX_JSON_BYTES){
+        report.skipped.push({path:entry.path,reason:'file larger than 150 MB — skipped to protect your device memory'});
+        continue;
+      }
+      let text;
+      try{text=await entry.getText();}
+      catch(e){report.skipped.push({path:entry.path,reason:e.message});continue;}
+      let data;
+      try{data=JSON.parse(text);}
+      catch(e){report.skipped.push({path:entry.path,reason:'not valid JSON (corrupted or truncated)'});continue;}
+      text=null;
+      try{
+        const res=ingestJson(agg,entry.path,data);
+        report.parsed++;report.records+=res.count||0;
+        if(res.kind==='json')report.unknownJson++;
+      }catch(e){report.skipped.push({path:entry.path,reason:'could not analyse: '+e.message});}
+      data=null;
+    }
+    if(APP.cancelled){
+      $('progress-title').textContent='Cancelled';
+      $('progress-detail').textContent='Nothing was kept. Your files never left this device.';
+      APP.processing=false;return;
+    }
+    const years=[...agg.years.values()].filter(y=>y.activity>0||y.messagesTotal>0||y.posts>0);
+    if(!years.length){
+      if(report.htmlFiles>0&&report.parsed===0)
+        throw new Error('That looks like an HTML export. Facebook Wrapped needs the JSON format: re-download your information with Format set to JSON (see “How do I get my Facebook export?” above), then drop the new zip here.');
+      throw new Error('We read '+report.parsed+' data file(s) but found no posts, comments, reactions or messages with dates. Make sure your download included Posts, Comments and reactions, and Messages — then try again.');
+    }
+    APP.agg=agg;APP.report=report;APP.finalized=new Map();
+    for(const ys of agg.years.values())APP.finalized.set(ys.year,finalizeYear(agg,ys));
+    const yearOptions=[...APP.finalized.values()].filter(f=>f.raw.activity>0||f.raw.messagesTotal>0)
+      .sort((a,b)=>b.year-a.year);
+    APP.year=yearOptions.some(f=>f.year===2026)?2026:(yearOptions[0]?yearOptions[0].year:2026);
+    $('progress-bar').style.width='100%';
+    $('progress-title').textContent='Done 🎉';
+    $('progress-detail').textContent='Analysed '+fmt(report.records)+' records from '+report.parsed+' files, entirely on this device.';
+    setTimeout(()=>card.classList.add('hidden'),900);
+    renderResults(yearOptions.map(f=>f.year));
+    toast('Your Wrapped is ready ✨');
+  }catch(e){
+    $('progress-title').textContent='Hmm, that didn’t work';
+    $('progress-detail').textContent=e.message;
+    $('progress-bar').style.width='0%';
+    $('progress-counts').textContent='';
+  }finally{APP.processing=false;}
+}
+function currentFinal(){return APP.finalized.get(APP.year);}
+function rebuildSlides(){
+  const fin=currentFinal();if(!fin){APP.slides=[];return;}
+  const opts={name:APP.manual.name,excerpts:$('opt-excerpts')&&$('opt-excerpts').checked,demo:APP.demo};
+  let slides=buildAutoSlides(APP.agg,fin,opts);
+  if($('opt-manual')&&$('opt-manual').checked&&manualFilledCount()>0){
+    const manual=buildManualSlides(APP.manual,APP.year);
+    // Bonus picks go before the final summary slide.
+    slides=[...slides.slice(0,-1),...manual,slides[slides.length-1]];
+  }
+  APP.slides=slides;
+}
+function renderResults(yearList){
+  const agg=APP.agg,fin=currentFinal(),ys=fin.raw,cov=agg.coverage;
+  $('results-card').classList.remove('hidden');
+  $('results-title').textContent=(agg.selfName?agg.selfName.split(' ')[0]+', your':'Your')+' '+APP.year+' Wrapped is ready 🎉';
+  $('results-sub').textContent=(APP.demo?'Demo data — upload your export to see your real numbers. ':'')+
+    'Every number below comes from the export you just provided. Slides are generated only for data Facebook actually included.';
+  const covDefs=[['profile','Profile'],['posts','Posts'],['comments','Comments'],['reactions','Reactions'],['messages','Messages'],['friends','Friends']];
+  $('coverage-chips').innerHTML=covDefs.map(([k,label])=>
+    '<span class="chip '+(cov[k]?'ok':'miss')+'">'+(cov[k]?'✓ ':'✕ ')+label+(cov[k]?'':' — not in export')+'</span>').join('');
+  const rep=APP.report;const notes=[];
+  if(rep){
+    if(rep.mediaSkipped)notes.push(fmt(rep.mediaSkipped)+' photo/video/other files inside the zip were skipped without opening them.');
+    if(rep.otherSkipped)notes.push(fmt(rep.otherSkipped)+' non-data file(s) in your selection were ignored.');
+    if(rep.unknownJson)notes.push(rep.unknownJson+' JSON file(s) weren’t a recognised Wrapped source and were ignored.');
+    if(rep.htmlFiles)notes.push(rep.htmlFiles+' HTML file(s) were ignored (JSON is the analysable format).');
+    if(rep.skipped.length)notes.push(rep.skipped.length+' file(s) skipped: '+rep.skipped.slice(0,4).map(s=>esc(s.path.split('/').pop())+' ('+esc(s.reason)+')').join('; ')+(rep.skipped.length>4?'…':''));
+    if(rep.zipErrors&&rep.zipErrors.length)notes.push(rep.zipErrors.map(esc).join(' '));
+  }
+  if(fin.inferredSelf)notes.push('No profile file was found, so we treated the most frequent message sender as you. Add profile_information.json for exact message/word stats.');
+  if(agg.wordsTruncated)notes.push('Your vocabulary was huge — word counting hit its safety cap, so rare words may be undercounted.');
+  $('report-box').innerHTML=notes.length?'<div class="notice warn">'+notes.join('<br>')+'</div>':'';
+  const sel=$('year-select');
+  sel.innerHTML=(yearList&&yearList.length?yearList:[APP.year]).map(y=>'<option value="'+y+'"'+(y===APP.year?' selected':'')+'>'+y+'</option>').join('');
+  const stats=[];
+  if(cov.posts)stats.push([fmt(ys.posts),'Posts',ys.photos?fmt(ys.photos)+' photos · '+fmt(ys.videos)+' videos':'']);
+  if(cov.comments)stats.push([fmt(ys.comments),'Comments','']);
+  if(cov.reactions)stats.push([fmt(ys.reactionsGiven),'Reactions given','']);
+  if(cov.messages)stats.push([fmt(ys.messagesSent),'Messages sent',fmt(ys.messagesReceived)+' received']);
+  if(cov.friends)stats.push([fmt(ys.friendsAdded),'New friends','in '+APP.year]);
+  stats.push([fmt(fin.activeDays),'Active days','longest streak: '+fin.streak+' days']);
+  stats.push([MONTHS[fin.busiestMonth],'Loudest month',fmt(fin.busiestMonthCount)+' moments']);
+  stats.push([hourLabel(fin.busiestHour),'Peak hour',DAYS[fin.busiestWeekday]+'s are your day']);
+  $('stat-grid').innerHTML=stats.map(([n,l,d])=>'<div class="stat"><div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div>'+(d?'<div class="d">'+esc(d)+'</div>':'')+'</div>').join('');
+  const maxM=Math.max(1,...ys.months);
+  $('month-bars').innerHTML=ys.months.map((v,i)=>
+    '<div class="col"><div class="val">'+(v===maxM&&v?fmt(v):'')+'</div><div class="bar" style="height:'+Math.max(3,Math.round(v/maxM*100))+'%"></div><div class="lab">'+MONTHS_S[i]+'</div></div>').join('');
+  $('rank-people').innerHTML=fin.people.length?fin.people.slice(0,5).map((p,i)=>
+    '<li><span class="pos">'+(i+1)+'</span><span class="who">'+esc(p.name)+'</span><span class="cnt">'+fmt(p.exchange)+' msgs</span></li>').join('')
+    :'<li><span class="who" style="color:var(--muted)">No message data in this export.</span></li>';
+  $('rank-words').innerHTML=fin.topWords.length?fin.topWords.slice(0,5).map(([w,c],i)=>
+    '<li><span class="pos">'+(i+1)+'</span><span class="who">'+esc(w)+'</span><span class="cnt">'+fmt(c)+'×</span></li>').join('')
+    :'<li><span class="who" style="color:var(--muted)">Not enough of your own writing in this export.</span></li>';
+  $('method-note').textContent='How this was counted: activity = your posts + comments + reactions given + messages sent, dated in your device’s timezone. “Most interacted with” ranks people by messages exchanged (in group chats, only their messages count toward them). Words and phrases come only from your own writing. Facebook exports don’t include like counts on your posts, so no “most liked post” is shown unless your export contains reaction counts. Private message contents never appear on slides or downloads.';
+  rebuildSlides();
+  $('results-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------------- Story viewer ---------------- */
+function slideHtml(s){
+  const theme=THEMES[s.theme%THEMES.length];
+  const bg='background:linear-gradient(160deg,'+theme.bg[0]+','+theme.bg[1]+' 55%,'+theme.bg[2]+')';
+  let inner='';
+  if(s.emoji)inner+='<div class="emoji">'+esc(s.emoji)+'</div>';
+  if(s.kicker)inner+='<div class="kicker">'+esc(s.kicker)+'</div>';
+  if(s.title)inner+='<h2>'+esc(s.title)+'</h2>';
+  if(s.big)inner+='<div class="big">'+esc(s.big)+'</div>';
+  if(s.rows&&s.rows.length)inner+='<div class="rows">'+s.rows.map((r,i)=>
+    '<div class="row" style="animation-delay:'+(0.08*(i+1))+'s"><span class="pos">'+(i+1)+'</span><span class="who">'+esc(r.label)+'</span>'+(r.value?'<span class="cnt">'+esc(r.value)+'</span>':'')+'</div>').join('')+'</div>';
+  if(s.bars){
+    const max=Math.max(1,...s.bars.values);
+    inner+='<div class="chart">'+s.bars.values.map((v,i)=>
+      '<div class="col"><div class="bar" style="height:'+Math.max(3,Math.round(v/max*100))+'%"></div><div class="lab">'+esc(s.bars.labels[i]||'')+'</div></div>').join('')+'</div>';
+  }
+  if(s.sub)inner+='<p class="sub">'+esc(s.sub)+'</p>';
+  if(s.foot)inner+='<div class="foot-note">'+esc(s.foot)+'</div>';
+  return '<div class="slide" style="'+bg+'">'+inner+'</div>';
+}
+function launchStory(){
+  rebuildSlides();
+  if(!APP.slides.length){toast('Upload your export first — or try the demo ⚡');return;}
+  APP.slideIndex=0;APP.autoPlay=true;$('btn-autoplay').textContent='⏸';
+  $('story-brand-text').textContent='WRAPPED '+APP.year+(APP.demo?' · DEMO':'');
+  $('progress').innerHTML=APP.slides.map(()=>'<div class="seg"><i></i></div>').join('');
+  $('story').classList.add('open');
+  document.body.style.overflow='hidden';
+  showSlide(0);
+  if(APP.audioUrl)playAudio();
+}
+function exitStory(){
+  clearTimeout(APP.timer);stopAudio();
+  $('story').classList.remove('open');document.body.style.overflow='';
+}
+function showSlide(i){
+  APP.slideIndex=Math.max(0,Math.min(APP.slides.length-1,i));
+  $('slide-stage').innerHTML=slideHtml(APP.slides[APP.slideIndex]);
+  $('slide-counter').textContent=(APP.slideIndex+1)+' / '+APP.slides.length;
+  const segs=$('progress').querySelectorAll('.seg i');
+  segs.forEach((bar,j)=>{
+    bar.style.transition='none';
+    if(j<APP.slideIndex)bar.style.width='100%';
+    else if(j>APP.slideIndex)bar.style.width='0%';
+    else if(APP.autoPlay){
+      bar.style.width='0%';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        bar.style.transition='width 5500ms linear';bar.style.width='100%';}));
+    }else bar.style.width='100%';
+  });
+  clearTimeout(APP.timer);
+  if(APP.autoPlay)APP.timer=setTimeout(()=>{
+    if(APP.slideIndex<APP.slides.length-1)showSlide(APP.slideIndex+1);
+    else{APP.autoPlay=false;$('btn-autoplay').textContent='▶';showSlide(APP.slideIndex);}
+  },5500);
+}
+function nextSlide(){if(APP.slideIndex<APP.slides.length-1)showSlide(APP.slideIndex+1);}
+function prevSlide(){if(APP.slideIndex>0)showSlide(APP.slideIndex-1);}
+
+/* ---------------- Audio (user's own file only) ---------------- */
+const AUDIO_DB='fb_wrapped_audio_db',AUDIO_STORE='songs';
+function openAudioDb(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB)return reject(new Error('no indexeddb'));
+    const req=indexedDB.open(AUDIO_DB,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(AUDIO_STORE);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+async function persistAudio(file){
+  try{const db=await openAudioDb();db.transaction(AUDIO_STORE,'readwrite').objectStore(AUDIO_STORE).put({name:file.name,blob:file},'song');}catch(e){}
+}
+async function loadPersistedAudio(){
+  try{
+    const db=await openAudioDb();
+    const req=db.transaction(AUDIO_STORE,'readonly').objectStore(AUDIO_STORE).get('song');
+    req.onsuccess=()=>{const d=req.result;if(d&&d.blob)setAudio(d.blob,d.name,false);};
+  }catch(e){}
+}
+async function deletePersistedAudio(){
+  try{const db=await openAudioDb();db.transaction(AUDIO_STORE,'readwrite').objectStore(AUDIO_STORE).delete('song');}catch(e){}
+}
+function setAudio(blob,name,persist){
+  if(APP.audioUrl)URL.revokeObjectURL(APP.audioUrl);
+  APP.audioUrl=URL.createObjectURL(blob);APP.audioName=name;
+  $('bg-audio').src=APP.audioUrl;
+  $('audio-status').textContent='🎧 '+name+' — saved on this device only.';
+  $('btn-audio-clear').classList.remove('hidden');
+  if(persist)persistAudio(blob instanceof File?blob:new File([blob],name));
+}
+function clearAudio(){
+  stopAudio();
+  if(APP.audioUrl)URL.revokeObjectURL(APP.audioUrl);
+  APP.audioUrl=null;APP.audioName='';$('bg-audio').removeAttribute('src');$('bg-audio').load();
+  $('audio-input').value='';$('audio-status').textContent='No song chosen — slides play silently. Your song stays on this device.';
+  $('btn-audio-clear').classList.add('hidden');deletePersistedAudio();
+}
+function playAudio(){
+  const a=$('bg-audio');if(!APP.audioUrl)return;
+  a.play().then(()=>{$('btn-audio').textContent='🔊';}).catch(()=>{$('btn-audio').textContent='🔇';});
+}
+function stopAudio(){const a=$('bg-audio');if(a)a.pause();const b=$('btn-audio');if(b)b.textContent='🔇';}
+
+/* ---------------- Downloads & sharing ---------------- */
+function slideCanvas(s,w,h){
+  const canvas=document.createElement('canvas');canvas.width=w||1080;canvas.height=h||1920;
+  drawSlide(canvas,s,{year:APP.year,name:APP.agg&&APP.agg.selfName?APP.agg.selfName:APP.manual.name});
+  return canvas;
+}
+function canvasBlob(canvas,type,quality){
+  return new Promise(resolve=>canvas.toBlob(b=>resolve(b),type||'image/png',quality));
+}
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+const isMobileUA=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function shareOrDownload(blob,filename,title){
+  const file=new File([blob],filename,{type:blob.type});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:title||'Facebook Wrapped '+APP.year});return 'shared';}
+    catch(e){if(e&&e.name==='AbortError')return 'cancelled';}
+  }
+  downloadBlob(blob,filename);
+  if(isMobileUA()&&blob.type==='image/png'){
+    const url=URL.createObjectURL(blob);
+    $('save-modal-img').src=url;const link=$('save-modal-link');link.href=url;link.download=filename;
+    $('save-modal').classList.add('open');
+  }
+  return 'downloaded';
+}
+async function downloadCurrentSlide(share){
+  const s=APP.slides[APP.slideIndex];if(!s)return;
+  const wasAuto=APP.autoPlay;if(wasAuto){APP.autoPlay=false;clearTimeout(APP.timer);$('btn-autoplay').textContent='▶';}
+  toast('Rendering slide at 1080×1920… 📸');
+  const blob=await canvasBlob(slideCanvas(s));
+  const name='facebook-wrapped-'+APP.year+'-slide-'+String(APP.slideIndex+1).padStart(2,'0')+'.png';
+  if(share||isMobileUA())await shareOrDownload(blob,name);
+  else downloadBlob(blob,name);
+  toast('Slide '+(APP.slideIndex+1)+' saved ✅');
+}
+async function downloadAllSlides(){
+  rebuildSlides();if(!APP.slides.length)return toast('Nothing to download yet.');
+  toast('Rendering '+APP.slides.length+' slides…');
+  const files=[];
+  for(let i=0;i<APP.slides.length;i++){
+    const blob=await canvasBlob(slideCanvas(APP.slides[i]));
+    files.push({name:'facebook-wrapped-'+APP.year+'-slide-'+String(i+1).padStart(2,'0')+'.png',
+      data:new Uint8Array(await blob.arrayBuffer())});
+  }
+  const zip=new Blob([buildZip(files)],{type:'application/zip'});
+  downloadBlob(zip,'facebook-wrapped-'+APP.year+'-all-slides.zip');
+  toast('All '+APP.slides.length+' slides downloaded ✅');
+}
+async function downloadPdf(){
+  rebuildSlides();if(!APP.slides.length)return toast('Nothing to download yet.');
+  toast('Building your PDF…');
+  const jpegs=[];
+  for(const s of APP.slides){
+    const blob=await canvasBlob(slideCanvas(s,720,1280),'image/jpeg',0.88);
+    jpegs.push({data:new Uint8Array(await blob.arrayBuffer()),w:720,h:1280});
+  }
+  const pdf=new Blob([buildPdf(jpegs,405,720)],{type:'application/pdf'});
+  downloadBlob(pdf,'facebook-wrapped-'+APP.year+'.pdf');
+  toast('PDF downloaded ✅');
+}
+function summarySlide(){rebuildSlides();return APP.slides.find(s=>s.summary)||APP.slides[APP.slides.length-1];}
+async function downloadSummary(share){
+  const s=summarySlide();if(!s)return toast('Nothing to download yet.');
+  const blob=await canvasBlob(slideCanvas(s,1080,1350));
+  const name='facebook-wrapped-'+APP.year+'-summary.png';
+  if(share||isMobileUA())await shareOrDownload(blob,name);else downloadBlob(blob,name);
+  toast('Summary card saved ✅');
+}
+function captionText(){
+  const fin=currentFinal();if(!fin)return 'My Facebook Wrapped '+APP.year+' ✨';
+  const ys=fin.raw;const traits=personalityFor(APP.agg,fin);
+  const bits=[];
+  if(APP.agg.coverage.posts)bits.push(fmt(ys.posts)+' posts');
+  if(APP.agg.coverage.comments)bits.push(fmt(ys.comments)+' comments');
+  if(APP.agg.coverage.messages)bits.push(fmt(ys.messagesSent)+' messages sent');
+  return 'My Facebook Wrapped '+APP.year+' ✨ '+(bits.length?bits.join(' · ')+'. ':'')+
+    (fin.topWords.length?'Most-used word: “'+fin.topWords[0][0]+'”. ':'')+
+    (traits.length?'Personality verdict: '+traits[0].title+'. ':'')+
+    '#FacebookWrapped';
+}
+
+/* ---------------- Demo data (clearly labelled) ---------------- */
+function loadDemo(){
+  const agg=createAggregator();agg.selfName='Demo Person';agg.handle='@demo';
+  agg.coverage={profile:true,posts:true,comments:true,reactions:true,messages:true,friends:true};
+  const ys=agg.year(2026);
+  const rnd=(seed=>()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;})(42);
+  const people=['Amaka','Tobi','Chinedu','Fatima','Segun'];
+  const words=['steeze','composure','match','goal','energy','vibes','work','family','music','lagos'];
+  for(let m=0;m<12;m++){
+    const base=[18,22,26,24,30,28,34,40,36,32,38,44][m];
+    for(let i=0;i<base;i++){
+      const ts=Math.floor(Date.UTC(2026,m,1+Math.floor(rnd()*27),Math.floor(rnd()*24))/1000);
+      const y=agg.year(2026);recordActivity(y,ts);
+    }
+  }
+  Object.assign(ys,{posts:86,comments:214,reactionsGiven:512,messagesSent:1840,messagesReceived:1695,
+    messagesTotal:3535,friendsAdded:23,photos:64,videos:11,calls:9,ownWords:9200,postWords:4300,emojiTotal:340,questions:61});
+  people.forEach((p,i)=>{const e=personEntry(ys,p);e.exchange=[612,488,391,276,198][i];e.messagesFrom=Math.round(e.exchange/2);});
+  words.forEach((w,i)=>ys.words.set(w,[148,121,104,97,88,79,71,66,59,52][i]));
+  ys.phrases.set('no gree',64);ys.phrases.set('we move',57);ys.phrases.set('it is what it is',41);
+  ys.reactionTypes.set('LOVE',231);ys.reactionTypes.set('HAHA',168);ys.reactionTypes.set('LIKE',89);ys.reactionTypes.set('WOW',24);
+  ys.longestPost={words:212,ts:Math.floor(Date.UTC(2026,10,14)/1000),excerpt:'Demo post text.',photos:0,videos:0};
+  ys.mostReactedMessage={reactions:14,ts:Math.floor(Date.UTC(2026,7,3)/1000),sender:'Amaka'};
+  APP.agg=agg;APP.demo=true;APP.year=2026;
+  APP.report={mediaSkipped:0,unknownJson:0,htmlFiles:0,skipped:[],zipErrors:[],parsed:0,records:0};
+  APP.finalized=new Map([[2026,finalizeYear(agg,ys)]]);
+  renderResults([2026]);
+  toast('Demo loaded — this is sample data, not yours ⚡');
+}
+
+/* ---------------- Delete everything ---------------- */
+function deleteEverything(){
+  APP.agg=null;APP.finalized=new Map();APP.slides=[];APP.report=null;APP.demo=false;
+  APP.manual={name:'',handle:'',entries:{}};
+  try{localStorage.removeItem(MANUAL_KEY);localStorage.removeItem(OLD_KEY);}catch(e){}
+  clearAudio();
+  $('manual-name').value='';$('manual-handle').value='';$('paste-input').value='';
+  $('file-input').value='';$('folder-input').value='';
+  renderManual();
+  $('results-card').classList.add('hidden');
+  $('progress-card').classList.add('hidden');
+  exitStory();
+  toast('Deleted. This browser remembers nothing. 🗑️');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------------- Wire up ---------------- */
+function init(){
+  loadManual();
+  $('manual-name').value=APP.manual.name;$('manual-handle').value=APP.manual.handle;
+  renderManual();loadPersistedAudio();
+  $('manual-name').addEventListener('input',e=>{APP.manual.name=e.target.value;saveManual();});
+  $('manual-handle').addEventListener('input',e=>{APP.manual.handle=e.target.value;saveManual();});
+  $('btn-pick-files').addEventListener('click',()=>$('file-input').click());
+  $('btn-pick-folder').addEventListener('click',()=>$('folder-input').click());
+  $('file-input').addEventListener('change',e=>processFiles([...e.target.files]));
+  $('folder-input').addEventListener('change',e=>processFiles([...e.target.files]));
+  const dz=$('dropzone');
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
+  dz.addEventListener('drop',async e=>{
+    const items=[...(e.dataTransfer.items||[])];
+    const files=[];
+    const walk=entry=>new Promise(resolve=>{
+      if(!entry)return resolve();
+      if(entry.isFile)entry.file(f=>{files.push(f);resolve();},()=>resolve());
+      else if(entry.isDirectory){
+        const reader=entry.createReader();const all=[];
+        const readBatch=()=>reader.readEntries(async batch=>{
+          if(!batch.length){for(const en of all)await walk(en);resolve();}
+          else{all.push(...batch);readBatch();}
+        },()=>resolve());
+        readBatch();
+      }else resolve();
+    });
+    const entries=items.map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+    if(entries.length){for(const en of entries)await walk(en);}
+    else files.push(...e.dataTransfer.files);
+    processFiles(files);
+  });
+  document.addEventListener('dragover',e=>e.preventDefault());
+  document.addEventListener('drop',e=>e.preventDefault());
+  $('btn-cancel').addEventListener('click',()=>{APP.cancelled=true;});
+  $('btn-demo').addEventListener('click',loadDemo);
+  $('btn-demo-top').addEventListener('click',loadDemo);
+  $('year-select').addEventListener('change',e=>{
+    APP.year=Number(e.target.value);
+    renderResults([...APP.finalized.keys()].filter(y=>{const f=APP.finalized.get(y);return f.raw.activity>0||f.raw.messagesTotal>0;}).sort((a,b)=>b-a));
+  });
+  $('opt-manual').addEventListener('change',rebuildSlides);
+  $('opt-excerpts').addEventListener('change',rebuildSlides);
+  $('btn-launch').addEventListener('click',launchStory);
+  $('btn-launch-manual').addEventListener('click',()=>{
+    if(!APP.agg){ // manual-only Wrapped, like the original app
+      const agg=createAggregator();agg.selfName=APP.manual.name;agg.handle=APP.manual.handle;
+      const ys=agg.year(2026);recordActivity(ys,Math.floor(Date.UTC(2026,0,1)/1000));
+      APP.agg=agg;APP.year=2026;APP.demo=false;
+      APP.finalized=new Map([[2026,finalizeYear(agg,ys)]]);
+      APP.report=null;
+    }
+    launchStory();
+  });
+  $('btn-dl-all').addEventListener('click',downloadAllSlides);
+  $('btn-dl-pdf').addEventListener('click',downloadPdf);
+  $('btn-dl-summary').addEventListener('click',()=>downloadSummary(false));
+  $('btn-share').addEventListener('click',()=>downloadSummary(true));
+  $('btn-caption').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(captionText());toast('Caption copied 📋');}
+    catch(e){toast('Copy failed — your browser blocked clipboard access.');}
+  });
+  $('btn-sample-manual').addEventListener('click',()=>{
+    APP.manual.entries=JSON.parse(JSON.stringify(SAMPLE_MANUAL));
+    if(!APP.manual.name)APP.manual.name='Chinedu Okafor';
+    if(!APP.manual.handle)APP.manual.handle='@ChineduVibes';
+    $('manual-name').value=APP.manual.name;$('manual-handle').value=APP.manual.handle;
+    saveManual();renderManual();toast('Sample picks loaded ⚡');
+  });
+  $('btn-clear-manual').addEventListener('click',()=>{
+    APP.manual.entries={};saveManual();renderManual();toast('Bonus picks cleared.');
+  });
+  $('btn-paste-apply').addEventListener('click',()=>{
+    const n=parsePaste($('paste-input').value);
+    $('manual-name').value=APP.manual.name;$('manual-handle').value=APP.manual.handle;
+    saveManual();renderManual();
+    $('paste-result').textContent=n?('Filled '+n+' field(s).'):'No “Label: value” lines matched — check the format.';
+  });
+  $('audio-input').addEventListener('change',e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(!f.type.startsWith('audio/'))return toast('Please choose an audio file 🎵');
+    if(f.size>50*1024*1024)return toast('Audio file is too large (max 50 MB).');
+    setAudio(f,f.name,true);toast('Song saved on this device 🎧');
+  });
+  $('btn-audio-clear').addEventListener('click',clearAudio);
+  const confirmDelete=()=>{
+    $('confirm-title').textContent='Delete everything?';
+    $('confirm-text').textContent='This clears your analysed stats, bonus picks and saved song from this browser. Your Facebook export files themselves are untouched.';
+    $('confirm-modal').classList.add('open');
+  };
+  $('btn-delete').addEventListener('click',confirmDelete);
+  $('btn-delete-top').addEventListener('click',confirmDelete);
+  $('btn-confirm-no').addEventListener('click',()=>$('confirm-modal').classList.remove('open'));
+  $('btn-confirm-yes').addEventListener('click',()=>{$('confirm-modal').classList.remove('open');deleteEverything();});
+  $('btn-save-close').addEventListener('click',()=>$('save-modal').classList.remove('open'));
+  // Story controls
+  $('tap-next').addEventListener('click',nextSlide);
+  $('tap-prev').addEventListener('click',prevSlide);
+  $('btn-exit').addEventListener('click',exitStory);
+  $('btn-autoplay').addEventListener('click',()=>{
+    APP.autoPlay=!APP.autoPlay;$('btn-autoplay').textContent=APP.autoPlay?'⏸':'▶';showSlide(APP.slideIndex);
+  });
+  $('btn-audio').addEventListener('click',()=>{
+    const a=$('bg-audio');
+    if(!APP.audioUrl){toast('Add a background song in Bonus picks 🎵');return;}
+    if(a.paused)playAudio();else stopAudio();
+  });
+  $('btn-slide-save').addEventListener('click',()=>downloadCurrentSlide(false));
+  $('btn-slide-share').addEventListener('click',()=>downloadCurrentSlide(true));
+  let touchX=null;
+  $('story-frame').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
+  $('story-frame').addEventListener('touchend',e=>{
+    if(touchX==null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(dx<-48)nextSlide();else if(dx>48)prevSlide();
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(!$('story').classList.contains('open'))return;
+    if(e.key==='ArrowRight')nextSlide();
+    else if(e.key==='ArrowLeft')prevSlide();
+    else if(e.key==='Escape')exitStory();
+    else if(e.key===' '){e.preventDefault();$('btn-autoplay').click();}
+  });
+}
+if(typeof document!=='undefined'&&document.getElementById('dropzone')){
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=FBW;
+if(typeof window!=='undefined')window.FBW=FBW;
+</script>
+</body>
+</html>
