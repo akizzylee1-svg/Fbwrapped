@@ -70,8 +70,12 @@ ZIP reading/writing and PDF generation are implemented in-file — no libraries.
   Content-Security-Policy (`connect-src 'none'`) enforces this.
 - No Facebook login or credentials, ever.
 - Automatic stats live in memory only and vanish on reload.
-- Optional bonus picks and a user-chosen background song are stored in the
-  browser (localStorage/IndexedDB) until "Delete everything" is pressed.
+- Optional bonus picks and a user-uploaded song (which overrides the
+  built-in soundtrack) are stored in the browser (localStorage/IndexedDB)
+  until "Delete everything" is pressed.
+- Built-in soundtrack: “CHAOS” (owner-supplied, rights confirmed by the
+  project owner), a 90-second loop edit embedded in the page as base64 and
+  decoded to a Blob on first play — still zero network requests.
 - Media files inside the export zip are never even decompressed.
 
 ## Preserved from the original project
@@ -96,8 +100,9 @@ softened for public release ("Top 5 scammers" → "Top 5 sharp guys
    only when data supports them.
 5. **2.85 MB embedded audio file** made the page ~2.9 MB (plus Tailwind,
    html2canvas, Tone.js and Google Fonts from CDNs — a privacy and reliability
-   problem for a tool handling private exports). Now 119 KB, zero requests.
-   Users can still add their own song.
+   problem for a tool handling private exports). The app itself is 119 KB
+   with zero requests; the only embedded media is the owner's own
+   soundtrack (see Privacy). Users can still override it with their song.
 6. **Downloads screenshotted the live DOM** (html2canvas), so size/cropping
    depended on the device. Now deterministic 1080×1920 canvas rendering,
    plus ZIP-of-PNGs and PDF export.
