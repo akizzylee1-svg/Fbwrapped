@@ -281,7 +281,7 @@ footer.foot{color:var(--muted);font-size:12.5px;text-align:center;line-height:1.
 
   <details class="card" id="manual-card">
     <summary>Bonus picks (optional) — your #1s &amp; Top 5s</summary>
-    <p class="sub" style="margin-top:10px">The automatic Wrapped needs none of this. But the original Facebook Wrapped was built on these picks, so they’re still here: fill in any you like and they’ll be added as extra slides. They’re saved only in this browser. Or paste a list and let the parser sort it out.</p>
+    <p class="sub" style="margin-top:10px">The automatic Wrapped needs none of this. But the original Facebook Wrapped was built on these picks, so they’re still here: fill in any you like and they’ll be added as extra slides. Picks your export can answer (talked-to-most, most-used words, most interacted) auto-fill after analysis — favourites are yours to type. They’re saved only in this browser. Or paste a list and let the parser sort it out.</p>
     <div class="field-grid">
       <div><label for="manual-name">Your name (cover slide)</label><input class="text-in" id="manual-name" type="text" placeholder="e.g. Adafa" autocomplete="off"></div>
       <div><label for="manual-handle">Facebook handle</label><input class="text-in" id="manual-handle" type="text" placeholder="e.g. @adafa" autocomplete="off"></div>
@@ -1315,6 +1315,25 @@ function manualFilledCount(){
 function updateManualCompletion(){
   const el=$('manual-completion');if(el)el.textContent=manualFilledCount()+'/'+CATEGORIES.length+' bonus picks filled';
 }
+/* Auto-fill the bonus picks the export itself can answer (never overwrites
+   anything the user typed): talked-to-most, most-used word, top words,
+   top interacted accounts. Favourites stay manual — the export can't know. */
+function autoFillManual(fin){
+  if(!fin)return 0;
+  const e=APP.manual.entries;let filled=0;
+  const emptySingle=id=>!e[id]||!String(e[id]).trim();
+  const emptyList=id=>!Array.isArray(e[id])||!e[id].some(x=>x&&String(x).trim());
+  if(fin.people&&fin.people.length){
+    if(emptySingle('c2')){e.c2=fin.people[0].name;filled++;}
+    if(emptyList('c20')){e.c20=fin.people.slice(0,5).map(p=>p.name);filled++;}
+  }
+  if(fin.topWords&&fin.topWords.length){
+    if(emptySingle('c3')){e.c3=fin.topWords[0][0];filled++;}
+    if(emptyList('c13')){e.c13=fin.topWords.slice(0,5).map(([w])=>w);filled++;}
+  }
+  if(filled){saveManual();renderManual();}
+  return filled;
+}
 function renderManual(){
   const tabs=[['singles','👑 #1 Picks (1–12)'],['lists','🔥 Top Lists (13–18)'],['bonus','✨ Bonus Top 5s (19–32)'],['all','📋 Show all']];
   $('manual-tabs').innerHTML=tabs.map(([id,label])=>
@@ -1491,6 +1510,7 @@ async function processFiles(files){
     $('progress-title').textContent='Done 🎉';
     $('progress-detail').textContent='Analysed '+fmt(report.records)+' records from '+report.parsed+' files, entirely on this device.';
     setTimeout(()=>card.classList.add('hidden'),900);
+    autoFillManual(currentFinal());
     renderResults(yearOptions.map(f=>f.year));
     toast('Your Wrapped is ready ✨');
   }catch(e){
